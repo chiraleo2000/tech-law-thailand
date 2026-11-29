@@ -1,0 +1,39 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 ประกาศ ดศ. ยื่นคำร้องต่อศาลระงับ/ลบข้อมูลคอมพิวเตอร์<br/>กรณีเหตุจำเป็นเร่งด่วน พ.ศ. 2569<br/>(ศูนย์กลางการบังคับใช้)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        L1["พ.ร.บ.คอมพิวเตอร์ฯ 2550 แก้ไข 2560<br/>(ม.4 · 14 · 20 · 27)"]:::otherLaws
+        L2["ประมวลกฎหมายอาญา<br/>ภาค 2 ลักษณะ 1 และ 1/1"]:::otherLaws
+        L3["พ.ร.ก.ปราบปรามอาชญากรรมทางเทคโนโลยี 2566<br/>+ กฎหมายเฉพาะ (พนัน · อาวุธปืน · แอลกอฮอล์ · กัญชา)"]:::otherLaws
+        L4["PDPA 2562 (เปิดเผยข้อมูลผู้ใช้ตามคำสั่งศาล)<br/>+ รัฐธรรมนูญ ม.34 · ม.77"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["แพลตฟอร์มโซเชียลมีเดีย / อีคอมเมิร์ซ / ผู้ลงโฆษณา"]:::techSide
+        TechInfra["ISP · โฮสติ้ง · CDN · ผู้ให้บริการคลาวด์"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งาน"]
+        User["ผู้ใช้งาน / ผู้สร้างเนื้อหา / สื่อ"]:::citizenSide
+        Victim["ผู้เสียหายจากเว็บพนัน สแกมเมอร์ เงินกู้ดอกโหด"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["รมว.ดศ. · ปลัด ดศ. · พนักงานเจ้าหน้าที่ · คณะกรรมการกลั่นกรองข้อมูลคอมพิวเตอร์ · ศาล"]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. ขยายความ 'เหตุจำเป็นเร่งด่วน' ตามมาตรา 20 วรรคห้า"| L1
+    CenterLaw -->|"2. อ้างความผิดต่อความมั่นคง/ก่อการร้าย ข้อ 2 (2)"| L2
+    CenterLaw -->|"3. ใช้คู่กับการปิดกั้นเพจหลอกลวงและเนื้อหาผิดกฎหมายเฉพาะ"| L3
+    CenterLaw -->|"4. ต้องสอดคล้องสิทธิเสรีภาพและการคุ้มครองข้อมูล"| L4
+    CenterLaw ==>|"5. รับคำสั่งศาลถี่และเร็วขึ้น ต้องระงับเนื้อหา 14 ลักษณะ"| TechDev
+    CenterLaw ==>|"6. ปิดกั้น URL/โดเมนตามคำสั่งศาลภายในไม่กี่ชั่วโมง"| TechInfra
+    TechDev -->|"7. แจ้งนโยบายเนื้อหาและเหตุผลการระงับอย่างโปร่งใส"| User
+    TechInfra -->|"8. ตัดการเข้าถึงเว็บพนัน/สแกมเร็วขึ้น"| Victim
+    User -->|"9. โต้แย้งคำสั่งหรือรายงานเนื้อหาผิดกฎหมาย"| TechDev
+    Victim -->|"10. แจ้งเบาะแสสายด่วน 1111 / ร้องเรียน"| Regulator
+    Regulator -.->|"11. ยื่นศาลทันที แล้วรายงานรัฐมนตรีภายหลัง"| TechDev
+    TechDev -.->|"12. ไม่ทำตามคำสั่งศาล = เสี่ยงโทษมาตรา 27"| Regulator

@@ -1,0 +1,37 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:23px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:22px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:22px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:22px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 ประกาศ ดศ. ยื่นคำร้องต่อศาลระงับ/ลบข้อมูลคอมพิวเตอร์<br/>กรณีเหตุจำเป็นเร่งด่วน พ.ศ. 2569<br/>ราชกิจจาฯ 17 ก.ค. 2569 · บังคับใช้: 18 ก.ค. 2569"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["นิยาม 'เหตุจำเป็นเร่งด่วน' ตามมาตรา 20 วรรคห้า พ.ร.บ.คอมฯ<br/>เจ้าหน้าที่ยื่นศาลขอระงับ/ลบได้ทันที แล้วรายงานรัฐมนตรีภายหลัง"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม (มาตรา 20 วรรคหนึ่ง–สี่)<br/>• ต้องรอรัฐมนตรีเห็นชอบ หรือคณะกรรมการกลั่นกรอง<br/>&nbsp;&nbsp;+ รัฐมนตรีมอบหมายก่อนยื่นศาล<br/>• 'เหตุจำเป็นเร่งด่วน' ไม่มีนิยาม"]:::oldLawClass
+        NewRule["🚀 ใหม่ (ประกาศ ดศ. 2569)<br/>• ข้อมูล 4 กลุ่ม + เนื้อหาขัดศีลธรรม 14 ลักษณะ (ก)–(ฐ)<br/>&nbsp;&nbsp;พนัน · ปืนเถื่อน · บุหรี่ไฟฟ้า · กัญชา · ค้าประเวณี<br/>&nbsp;&nbsp;hate speech · เงินกู้ดอกโหด · เอกสารปลอม ฯลฯ<br/>• เจ้าหน้าที่ที่ปลัด ดศ. มอบหมายยื่นศาลได้โดยเร็วที่สุด"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่ตามกฎหมาย"]
+        TechCompany["🏢 แพลตฟอร์ม / โซเชียลมีเดีย / โฮสติ้ง / ISP"]:::techSide
+        EndUser["👤 ประชาชน / ผู้ใช้งานออนไลน์ / ผู้สร้างเนื้อหา"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่มีโทษใหม่ · ไม่ทำตามคำสั่งศาล (มาตรา 27 พ.ร.บ.คอมฯ)<br/>ปรับไม่เกิน 200,000 บาท + รายวันไม่เกิน 5,000 บาท<br/>แหล่งอ้างอิง: ราชกิจจาฯ เล่ม 143 ตอนพิเศษ 176 ง / mdes.go.th"]:::penaltyClass
+    end
+
+    TitleNode -->|"รมว.ดศ. ออกตามมาตรา 4 พ.ร.บ.คอมฯ"| CoreEssence
+    CoreEssence -->|"ตัดขั้นรอความเห็นชอบรายกรณี"| OldRule
+    CoreEssence -->|"กำหนดขอบเขตเนื้อหาที่ยื่นศาลด่วนได้"| NewRule
+    NewRule -->|"1. ต้องระงับ/ลบตามคำสั่งศาลให้เร็วขึ้น"| TechCompany
+    NewRule -->|"2. ได้รับการปกป้องจากเว็บพนัน/สแกมเร็วขึ้น"| EndUser
+    TechCompany -->|"3. ปิดกั้น URL ตามคำสั่งศาล + เก็บ log"| EndUser
+    EndUser -->|"4. ร้องเรียนเนื้อหา หรือโต้แย้งคำสั่งทางศาล"| TechCompany
+    TechCompany -.->|"หากไม่ปฏิบัติตามคำสั่งศาลภายในเวลา"| PenaltyNode
+    OldRule -.->|"คงบทลงโทษเดิมตามมาตรา 27"| PenaltyNode
