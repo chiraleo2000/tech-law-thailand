@@ -1,0 +1,42 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 ประกาศ คธอ. มธอ.11 Digital ID<br/>เล่ม 2-2569"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+        CompLaw["พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์<br/>พ.ศ. 2544 และแก้ไข"]:::otherLaws
+        CyberLaw["พ.ร.บ.ความมั่นคงไซเบอร์ฯ<br/>พ.ศ. 2562"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["IdP / แพลตฟอร์ม / สตาร์ทอัพ"]:::techSide
+        TechInfra["ธนาคาร ฟินเทค ผู้ให้บริการ KYC"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        User["ผู้ใช้งาน Digital ID"]:::citizenSide
+        Victim["ผู้เสียหายจากการสวมรอยตัวตน"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["คธอ. / สพธอ. / กรมการปกครอง"]:::regulatorSide
+    end
+
+    CenterLaw -->|1. กำกับข้อมูลชีวมิติและใบหน้า| PDPA
+    CenterLaw -->|2. อาศัยอำนาจ ม.37| CompLaw
+    CenterLaw -->|3. ยกระดับความปลอดภัยระบบพิสูจน์ตัวตน| CyberLaw
+    CenterLaw ==>|4. กำหนดมาตรฐาน IAL/FVS| TechDev
+    CenterLaw ==>|5. กำหนดเกณฑ์ KYC ด้วยบัตรประชาชน| TechInfra
+    TechDev -->|6. ให้บริการพิสูจน์ตัวตนที่โปร่งใส| User
+    TechDev -->|7. ลดความเสี่ยงถูกสวมรอย| Victim
+    User -->|8. ใช้ Digital ID ทำธุรกรรม| TechDev
+    Victim -->|9. ร้องเรียนเมื่อถูกสวมรอย| TechDev
+    TechDev -.->|10. รายงาน/ขออนุญาตใช้ FVS| Regulator
+    Regulator -.->|11. กำกับมาตรฐานและใบอนุญาต| TechDev
+    Victim -.->|12. ยื่นเรื่องต่อหน่วยงานกำกับ| Regulator
