@@ -6,6 +6,6 @@
     "catalog":  "https://ai-pc-dev-rag.ngrok-free.app/",
     "llm":  "https://ai-pc-dev-rag.ngrok-free.app/1234/v1/chat/completions",
     "model":  "google/gemma-4-e2b",
-    "updated_at":  "2026-11-26T06:43:21.3804256Z",
+    "updated_at":  "2026-12-01T15:38:13.5825011Z",
     "note":  "MCP=tech-law archive tools; shared ngrok catalog at / ; files via /files/tech-law/"
 }
