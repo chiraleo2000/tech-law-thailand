@@ -1,0 +1,42 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide4 fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 ประกาศ กค. (ฉบับที่ 5) พ.ศ. 2569<br/>ผู้ถือหุ้นรายใหญ่ของผู้ประกอบธุรกิจสินทรัพย์ดิจิทัล<br/>(ศูนย์กลางการบังคับใช้)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        L1["พ.ร.ก.ธุรกิจสินทรัพย์ดิจิทัล 2561<br/>(ม.4 · ม.27 เงื่อนไขใบอนุญาต)"]:::otherLaws
+        L2["ประกาศสำนักงาน ก.ล.ต.<br/>สธ. 2/2569 และ สธ. 8/2569"]:::otherLaws
+        L3["PDPA 2562<br/>(ม.24(6) · ม.26 ข้อมูลประวัติคดี)"]:::otherLaws
+        L4["กฎหมายป้องกันการฟอกเงิน<br/>(UBO · CDD)"]:::otherLaws
+        L5["ป.พ.พ. (คู่สมรส · บรรลุนิติภาวะ)<br/>+ ประกาศคู่แฝดฝั่งบริษัทหลักทรัพย์"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["ศูนย์ซื้อขาย / นายหน้า / ผู้ค้า<br/>สินทรัพย์ดิจิทัล"]:::techSide4
+        TechInfra["ผู้รับฝากสินทรัพย์ดิจิทัล (custodian)<br/>ผู้จัดการเงินทุน · ที่ปรึกษา"]:::techSide4
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้เกี่ยวข้อง"]
+        User["ผู้ลงทุน / ผู้ใช้แพลตฟอร์ม"]:::citizenSide
+        Victim["ผู้ถือหุ้น คู่สมรส บุตร<br/>และผู้ให้เงินทุนสำคัญ"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["สำนักงาน ก.ล.ต. · คณะกรรมการ ก.ล.ต.<br/>· รมว.คลัง"]:::regulatorSide
+    end
+
+    %% เส้นเชื่อมโยงพร้อมคำอธิบายกำกับบนเส้นอย่างละเอียด
+    CenterLaw -->|"1. เป็นเงื่อนไขใบอนุญาตตาม ม.27"| L1
+    CenterLaw -->|"2. มอบให้ ก.ล.ต. กำหนดวิธีนับอำนาจควบคุม"| L2
+    CenterLaw -->|"3. เก็บข้อมูลครอบครัวและประวัติคดีต้องคุ้มครอง"| L3
+    CenterLaw -->|"4. ใช้ข้อมูลผู้รับประโยชน์ที่แท้จริงร่วมกัน"| L4
+    CenterLaw -->|"5. ใช้นิยามครอบครัวและหลักเดียวกับหลักทรัพย์"| L5
+    CenterLaw ==>|"6. ยื่นขอความเห็นชอบผู้คุมตัวจริงภายใน 180 วัน"| TechDev
+    CenterLaw ==>|"7. ทำทะเบียนผู้มีอำนาจควบคุมและแจ้งเตือนอัตโนมัติ"| TechInfra
+    TechDev -->|"8. ให้บริการโดยผู้ถือหุ้นที่ผ่านการตรวจคุณสมบัติ"| User
+    TechDev -->|"9. ขอข้อมูลโครงสร้างหุ้น สัญญา และแหล่งเงินทุน"| Victim
+    Victim -->|"10. ส่งเอกสารและแจ้งการเปลี่ยนแปลงการถือหุ้น"| TechDev
+    TechDev -.->|"11. ยื่นคำขอ และรายงานลักษณะต้องห้ามใน 14 วัน"| Regulator
+    Regulator -.->|"12. พิจารณาใน 30 วัน เพิกถอน หรือสั่งระงับธุรกิจ"| TechDev
+    User -.->|"13. ร้องเรียนผ่านศูนย์รับเรื่อง ก.ล.ต. 1207"| Regulator

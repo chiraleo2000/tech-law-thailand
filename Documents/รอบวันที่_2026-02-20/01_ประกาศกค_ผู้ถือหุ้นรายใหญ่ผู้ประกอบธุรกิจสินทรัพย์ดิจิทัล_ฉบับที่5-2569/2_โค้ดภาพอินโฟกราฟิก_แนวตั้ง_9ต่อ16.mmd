@@ -1,0 +1,38 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:21px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่ (สินทรัพย์ดิจิทัล)"]
+        TitleNode["📜 ประกาศกระทรวงการคลัง (ฉบับที่ 5) พ.ศ. 2569<br/>เงื่อนไขผู้ประกอบธุรกิจสินทรัพย์ดิจิทัลต้องขอความเห็นชอบผู้ถือหุ้นรายใหญ่<br/>ราชกิจจาฯ 20 ก.พ. 2569 · บังคับใช้: 21 ก.พ. 2569"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ผู้ถือหุ้นรายใหญ่ = ถือหุ้นเกิน 10% หรือ 'มีอำนาจควบคุม' ตามที่ ก.ล.ต. กำหนด<br/>มองทะลุถึงผู้คุมบริษัทตัวจริง ปิดช่องนอมินีและโครงสร้างหลายชั้น"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ ฉบับเดิม (ฉบับที่ 2 · 2561)<br/>• นับเฉพาะหุ้นตรง/อ้อม เกิน 10%<br/>• ไม่นับอำนาจควบคุม ครอบครัว<br/>  หรือผู้ให้เงินทุนซื้อหุ้น"]:::oldLawClass
+        NewRule["🚀 ฉบับใหม่ + สธ. 2/2569, 8/2569<br/>• นับ pro-rata และสายถือ > 50%<br/>• นับคู่สมรส บุตร acting in concert<br/>• นับผู้ให้เงินทุนสำคัญ > 50%<br/>• ยื่นขอความเห็นชอบภายใน 180 วัน"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่ตามกฎหมาย"]
+        TechCompany["🏢 ผู้ประกอบธุรกิจสินทรัพย์ดิจิทัล<br/>ศูนย์ซื้อขาย · นายหน้า · ผู้ค้า · custodian"]:::techSide
+        EndUser["👤 ผู้ลงทุน / ผู้ใช้แพลตฟอร์ม<br/>สินทรัพย์ดิจิทัล"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่มีโทษปรับใหม่ แต่ถ้าแก้เหตุมิชอบไม่ได้ใน 90 วัน<br/>คณะกรรมการ ก.ล.ต. สั่งงดขยายหรือระงับธุรกิจชั่วคราวได้<br/>แหล่งอ้างอิง: law.go.th · publish.sec.or.th/nrs/8223s.pdf"]:::penaltyClass
+    end
+
+    %% เส้นเชื่อมโยงพร้อมคำอธิบายกำกับบนเส้นอย่างละเอียด
+    TitleNode -->|"ประกาศใช้ตาม ม.4 และ ม.27 พ.ร.ก.สินทรัพย์ดิจิทัล"| CoreEssence
+    CoreEssence -->|"ยกเลิกนิยามเดิมที่ดูแค่สัดส่วนหุ้น"| OldRule
+    CoreEssence -->|"ให้ ก.ล.ต. กำหนดวิธีนับอำนาจควบคุม"| NewRule
+    NewRule -->|"1. ไล่โครงสร้างผู้ถือหุ้นทุกชั้นและยื่นขอความเห็นชอบ"| TechCompany
+    NewRule -->|"2. ผู้คุมแพลตฟอร์มตัวจริงต้องผ่านการตรวจคุณสมบัติ"| EndUser
+    TechCompany -->|"3. แพลตฟอร์มน่าเชื่อถือขึ้น ลดเสี่ยงฉ้อโกง"| EndUser
+    EndUser -->|"4. ร้องเรียน ก.ล.ต. เมื่อพบพฤติกรรมไม่สุจริต"| TechCompany
+    TechCompany -.->|"ไม่รายงานใน 14 วัน หรือไม่แก้ใน 90 วัน"| PenaltyNode
+    OldRule -.->|"ผู้ได้รับเห็นชอบเดิมถือว่าผ่านแล้ว ไม่ต้องยื่นซ้ำ"| PenaltyNode
