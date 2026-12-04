@@ -1,0 +1,37 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:23px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:22px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:22px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:22px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่ (ร่าง)"]
+        TitleNode["📜 (ร่าง) หลักการกรมสรรพากร<br/>ระบบภาษีอย่างง่ายสำหรับผู้ประกอบการรายย่อย (Simplified TAX)<br/>รับฟัง 4 ธ.ค. 2569 – 2 ม.ค. 2570 · ยังไม่มีผล"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ดึงข้อมูลการชำระเงินอิเล็กทรอนิกส์ผ่านธนาคาร + National ITMX<br/>ทำบัญชี รายงานภาษี และ e-Tax Invoice ให้ร้านอาหารรายย่อยอัตโนมัติ"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ หลักเดิมตามประมวลรัษฎากร<br/>• ทำบัญชี/รายงานภาษีเอง ลงรายการใน 3 วันทำการ<br/>• ต้องออกใบรับและใบกำกับภาษี<br/>• จด/ถอน VAT ต้องแนบหลักฐาน"]:::oldLawClass
+        NewRule["🚀 หลักการใหม่ (ร่าง)<br/>• ระบบทำบัญชีและรายงานให้อัตโนมัติ<br/>• จด VAT ผ่านแอปธนาคาร ไม่ต้องแนบหลักฐาน<br/>• ยกเว้นใบกำกับภาษียอด ไม่เกิน 1,000 บาท<br/>• ใช้สลิปอิเล็กทรอนิกส์แทนใบรับ"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่ตามกฎหมาย"]
+        TechCompany["🏢 ธนาคาร / National ITMX / ผู้พัฒนา POS"]:::techSide
+        EndUser["👤 ร้านอาหารรายย่อย และลูกค้าผู้ซื้อ"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่มีโทษใหม่ · ผู้ใช้ระบบอาจได้งดหรือลดเบี้ยปรับ<br/>ธนาคารต้องได้รับอนุมัติจากอธิบดีฯ · แหล่งอ้างอิง: law.go.th (กรมสรรพากร)"]:::penaltyClass
+    end
+
+    TitleNode -->|เปิดรับฟังหลักการแก้ไขกฎหมาย| CoreEssence
+    CoreEssence -->|ลดภาระทำบัญชีและเอกสารแบบเดิม| OldRule
+    CoreEssence -->|ใช้ข้อมูลธุรกรรมทำภาษีอัตโนมัติ| NewRule
+    NewRule -->|1. ขออนุมัติเป็นผู้ให้บริการและส่งข้อมูลผ่าน ITMX| TechCompany
+    NewRule -->|2. ลงทะเบียน/จด VAT ผ่านแอปได้ทันที| EndUser
+    TechCompany -->|3. ส่งบัญชี รายงาน และ e-Tax Invoice ให้| EndUser
+    EndUser -->|4. ชำระเงินผ่านธนาคารเพื่อให้ข้อมูลครบ| TechCompany
+    TechCompany -.->|ผู้ให้บริการไม่ปฏิบัติตามเงื่อนไขที่อนุมัติ| PenaltyNode
+    OldRule -.->|ผ่อนปรนด้วยการงด/ลดเบี้ยปรับ| PenaltyNode

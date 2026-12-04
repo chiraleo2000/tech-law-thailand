@@ -1,0 +1,39 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:20px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:17px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:17px;
+    classDef citizenSide fill:#F8F9FA,stroke:#0B2545,stroke-width:2px,color:#111827,font-size:17px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:17px;
+
+    CenterLaw["📜 (ร่าง) หลักการ Simplified TAX<br/>ระบบภาษีอย่างง่ายสำหรับ<br/>ผู้ประกอบการรายย่อย"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        LawA["ประมวลรัษฎากร<br/>(VAT ม.85–86 / ใบรับ ม.105)"]:::otherLaws
+        LawB["พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์<br/>พ.ศ. 2544 (e-Tax Invoice / สลิป)"]:::otherLaws
+        LawC["พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["ธนาคารผู้ให้บริการระบบ (ได้รับอนุมัติ)"]:::techSide
+        TechInfra["National ITMX / ผู้พัฒนา POS"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งาน"]
+        User["ร้านอาหารรายย่อย (บุคคลธรรมดาไทย)"]:::citizenSide
+        Victim["ลูกค้าผู้ซื้อที่ได้สลิปอิเล็กทรอนิกส์"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["กรมสรรพากร / กระทรวงการคลัง<br/>/ ธปท. (กำกับระบบชำระเงิน)"]:::regulatorSide
+    end
+
+    CenterLaw -->|1. ปรับหน้าที่ใบกำกับภาษีและใบรับ| LawA
+    CenterLaw -->|2. รับรองเอกสารและสลิปอิเล็กทรอนิกส์| LawB
+    CenterLaw -->|3. ส่งข้อมูลธุรกรรมเท่าที่จำเป็น| LawC
+    CenterLaw ==>|4. กำหนดคุณสมบัติและการอนุมัติผู้ให้บริการ| TechDev
+    CenterLaw ==>|5. กำหนดการรับ-ส่งข้อมูลกับกรมสรรพากร| TechInfra
+    TechDev -->|6. ทำบัญชีและรายงานภาษีให้อัตโนมัติ| User
+    TechDev -->|7. ออกสลิปอิเล็กทรอนิกส์แทนใบรับ| Victim
+    User -->|8. ลงทะเบียน จด และถอน VAT ผ่านแอป| TechDev
+    Victim -->|9. ขอใบกำกับภาษีเมื่อต้องการ| TechDev
+    TechDev -.->|10. รับ-ส่งข้อมูลภาษีผ่าน National ITMX| Regulator
+    Regulator -.->|11. อนุมัติ กำกับ และงด/ลดเบี้ยปรับ| TechDev
+    Victim -.->|12. สอบถาม/ร้องเรียนเรื่องข้อมูลภาษี| Regulator

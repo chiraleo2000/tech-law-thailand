@@ -1,0 +1,37 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:23px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:22px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:22px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:22px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่ (ร่าง)"]
+        TitleNode["📜 (ร่าง) กฎกระทรวงแลกเปลี่ยนข้อมูลบัญชีการเงิน<br/>ตามมาตรฐาน Amended CRS (OECD)<br/>รับฟัง 4–11 ธ.ค. 2569 · ยังไม่มีผล"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ขยายการรายงานข้อมูลบัญชีเพื่อภาษีให้ครอบคลุม<br/>เงินอิเล็กทรอนิกส์ (e-Money) · CBDC · สินทรัพย์ดิจิทัลที่เกี่ยวข้อง"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ กฎกระทรวง พ.ศ. 2566 (เดิม)<br/>• ครอบคลุมบัญชีเงินฝากและการลงทุนแบบดั้งเดิม<br/>• ไม่มีนิยาม e-Money / CBDC / คริปโท<br/>• ผู้มีอำนาจควบคุมตาม AML ทั่วไป"]:::oldLawClass
+        NewRule["🚀 ร่างฉบับใหม่<br/>• e-Money และ CBDC นับเป็นบัญชีเงินฝาก<br/>• บริหารคริปโทแทนลูกค้า = ผู้มีหน้าที่รายงาน<br/>• ยกเว้นบัญชี e-Money เฉลี่ย ไม่เกิน 10,000 USD<br/>• ตรวจบัญชีเดิมภายใน 2 รอบปฏิทิน"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่ตามกฎหมาย"]
+        TechCompany["🏢 ธนาคาร / ผู้ให้บริการ e-Money / ผู้ประกอบธุรกิจสินทรัพย์ดิจิทัล"]:::techSide
+        EndUser["👤 ผู้ถือบัญชีที่มีถิ่นที่อยู่ทางภาษีต่างประเทศ"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่มีโทษใหม่ · ใช้บทกำหนดโทษเดิมของ พ.ร.ก. แลกเปลี่ยนข้อมูลฯ 2566<br/>แหล่งอ้างอิง: law.go.th (กรมสรรพากร)"]:::penaltyClass
+    end
+
+    TitleNode -->|เปิดรับฟังแบบเร่งด่วน 4–11 ธ.ค.| CoreEssence
+    CoreEssence -->|แก้นิยามและขอบเขตกฎกระทรวง 2566| OldRule
+    CoreEssence -->|ขยายผู้มีหน้าที่รายงานตาม OECD| NewRule
+    NewRule -->|1. ทำ self-certification และรายงานบัญชี| TechCompany
+    NewRule -->|2. ขอเอกสารรับรองถิ่นที่อยู่ทางภาษี| EndUser
+    TechCompany -->|3. ส่งข้อมูลบัญชีให้กรมสรรพากร| EndUser
+    EndUser -->|4. ยื่นเอกสารรับรองตนเองให้ถูกต้อง| TechCompany
+    TechCompany -.->|หากไม่ตรวจสอบหรือไม่รายงานตามกำหนด| PenaltyNode
+    OldRule -.->|บทโทษเดิมยังใช้บังคับ| PenaltyNode

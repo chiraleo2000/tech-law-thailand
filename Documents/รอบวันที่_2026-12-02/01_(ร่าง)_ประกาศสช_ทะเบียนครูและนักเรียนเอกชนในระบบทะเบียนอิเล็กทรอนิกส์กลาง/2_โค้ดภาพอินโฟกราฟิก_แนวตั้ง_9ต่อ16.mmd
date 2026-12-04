@@ -1,0 +1,37 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:23px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:22px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:22px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:22px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่ (ร่าง)"]
+        TitleNode["📜 (ร่าง) ประกาศ สช. ทะเบียนครู บุคลากร<br/>และนักเรียนโรงเรียนเอกชน ในระบบทะเบียนอิเล็กทรอนิกส์กลาง<br/>รับฟังครั้งที่ 2: 2–31 ธ.ค. 2569 · ยังไม่มีผล"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["โรงเรียนเอกชนทุกแห่งต้องจัดทำทะเบียนบุคลากรและนักเรียน<br/>ในระบบกลางของ สช. · เชื่อม API · ยืนยันตัวตน ThaID · บัตรบุคลากรดิจิทัล"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ ก่อนมีประกาศ<br/>• มีแต่ระเบียบแม่ พ.ศ. 2569 ไม่มีวิธีปฏิบัติละเอียด<br/>• นักเรียนซ้ำซ้อนข้ามโรงเรียน<br/>• เอกสาร/บัตรแบบกระดาษ"]:::oldLawClass
+        NewRule["🚀 ร่างประกาศใหม่<br/>• แบบทะเบียนอิเล็กทรอนิกส์มาตรฐานเดียว<br/>• เชื่อมข้อมูลผ่าน API เมื่อ สช. อนุญาต<br/>• ยืนยันตัวตน ThaID / smart card<br/>• บัตรบุคลากรดิจิทัล อายุ 6 ปี"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่ตามกฎหมาย"]
+        TechCompany["🏢 โรงเรียนเอกชน / ผู้พัฒนาระบบบริหารโรงเรียน"]:::techSide
+        EndUser["👤 นักเรียน ผู้ปกครอง ครู และบุคลากร"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่มีโทษอาญา · ระงับ/เพิกถอนบัตรเมื่อใช้โดยมิชอบหรือปลอมแปลง<br/>แก้ข้อมูลผิดภายใน 30 วัน · แหล่งอ้างอิง: law.go.th (สช.)"]:::penaltyClass
+    end
+
+    TitleNode -->|เปิดรับฟังความคิดเห็นครั้งที่ 2| CoreEssence
+    CoreEssence -->|แทนการจัดทำทะเบียนแบบเดิม| OldRule
+    CoreEssence -->|กำหนดมาตรฐานทะเบียนกลางใหม่| NewRule
+    NewRule -->|1. บันทึกข้อมูลตามแบบและเชื่อม API| TechCompany
+    NewRule -->|2. ให้สิทธิขอแก้ไขข้อมูลและบัตรดิจิทัล| EndUser
+    TechCompany -->|3. ยืนยันตัวตนและดูแลข้อมูลให้ถูกต้อง| EndUser
+    EndUser -->|4. ร้องขอแก้ไขข้อมูลพร้อมหลักฐาน| TechCompany
+    TechCompany -.->|หากใช้บัตรหรือระบบโดยมิชอบ| PenaltyNode
+    OldRule -.->|ไม่มีบทลงโทษเดิมระดับประกาศ| PenaltyNode
