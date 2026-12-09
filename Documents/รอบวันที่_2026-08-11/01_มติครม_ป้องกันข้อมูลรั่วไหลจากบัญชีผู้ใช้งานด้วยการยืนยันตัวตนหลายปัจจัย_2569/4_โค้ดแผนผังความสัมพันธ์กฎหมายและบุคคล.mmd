@@ -1,0 +1,45 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 มติ ครม. 11 ส.ค. 2569<br/>ป้องกัน Credential รั่วไหลด้วย MFA<br/>(ศูนย์กลางการบังคับใช้)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        CyberLaw["พ.ร.บ.ไซเบอร์ 2562<br/>มาตรา 22 (5)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล 2562<br/>(มาตรการความมั่นคงปลอดภัย)"]:::otherLaws
+        CompLaw["พ.ร.บ.คอมพิวเตอร์ 2550<br/>(แก้ไข 2560)"]:::otherLaws
+        DGLaw["พ.ร.บ.รัฐบาลดิจิทัล 2562<br/>+ Digital ID / ThaID"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 หน่วยงานและผู้พัฒนาระบบ"]
+        Gov["หน่วยงานรัฐ 300+ กรม<br/>(ระบบ 30,000+ ระบบ)"]:::techSide
+        Vendor["ผู้รับจ้างพัฒนาระบบ / CII เอกชน"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและเจ้าหน้าที่"]
+        User["ประชาชน / เจ้าของข้อมูล"]:::citizenSide
+        Staff["ข้าราชการ / เจ้าหน้าที่ผู้ใช้ระบบ"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        NCSC["กมช. / สกมช. / ThaiCERT"]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. ฐานอำนาจสั่งการหน่วยงานรัฐและเอกชน"| CyberLaw
+    CenterLaw -->|"2. ยกระดับมาตรการรักษาความปลอดภัยข้อมูล"| PDPA
+    CenterLaw -->|"3. ลดการเข้าถึงระบบโดยมิชอบ"| CompLaw
+    CenterLaw -->|"4. ใช้ ThaID เป็นปัจจัยยืนยันตัวตน"| DGLaw
+    CenterLaw ==>|"5. รีเซ็ตรหัสผ่าน ล้างระบบร้างใน 15 วัน"| Gov
+    CenterLaw ==>|"6. รองรับ MFA ห้ามฝังรหัสผ่านในโค้ด"| Vendor
+    Gov -->|"7. บังคับเปลี่ยนรหัสผ่านและเปิด MFA"| Staff
+    Gov -->|"8. ปกป้องข้อมูลส่วนบุคคลในระบบรัฐ"| User
+    Vendor -->|"9. ส่งมอบระบบที่รองรับ MFA/SSO"| Gov
+    User -->|"10. ยืนยันตัวตนผ่าน ThaID"| Gov
+    NCSC -.->|"11. แจ้งมติ กมช. และติดตามผลตาม ม.22(5)"| Gov
+    NCSC -.->|"12. ประสานให้ปฏิบัติตามมติ"| Vendor
+    Gov -.->|"13. รายงานเหตุและผลการดำเนินการ"| NCSC
+    User -.->|"14. แจ้งเหตุข้อมูลรั่วไหล"| NCSC

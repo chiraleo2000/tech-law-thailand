@@ -1,0 +1,37 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:23px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:22px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:22px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:22px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:22px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 มติ ครม. ป้องกันบัญชีผู้ใช้รั่วไหลด้วย MFA<br/>มติ ครม. 11 ส.ค. 2569 · มีผลทันที"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["รหัสผ่านโดเมน .th รั่ว 221.9 ล้านรายการ<br/>รัฐต้องใช้ MFA เช่น ThaID + สกมช. สั่งการตาม ม.22(5)"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม<br/>• รหัสผ่านปัจจัยเดียว<br/>• ระบบร้างหลังบ้านยังเปิด<br/>• แต่ละหน่วยงานกำหนดเอง"]:::oldLawClass
+        NewRule["🚀 ใหม่<br/>• Force Reset Password 300+ กรม<br/>• ล้าง 30,000+ ระบบใน 15 วัน<br/>• MFA ทุกระบบภาครัฐ"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 หน่วยงานรัฐ / ผู้รับจ้างพัฒนาระบบ"]:::techSide
+        EndUser["👤 ประชาชน / เจ้าของข้อมูล"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่มีโทษใหม่ บังคับผ่านอำนาจ สกมช. ม.22(5)<br/>แหล่งอ้างอิง: thaigov.go.th สรุปมติ ครม."]:::penaltyClass
+    end
+
+    TitleNode -->|"ครม. เห็นชอบตาม กมช. 11 ส.ค. 2569"| CoreEssence
+    CoreEssence -->|"แทนการพึ่งรหัสผ่านอย่างเดียว"| OldRule
+    CoreEssence -->|"กำหนด 3 มาตรการเร่งด่วน"| NewRule
+    NewRule -->|"1. รีเซ็ตรหัสผ่าน ปิดระบบร้าง เปิด MFA"| TechCompany
+    NewRule -->|"2. ลดความเสี่ยงข้อมูลส่วนบุคคลรั่ว"| EndUser
+    TechCompany -->|"3. ให้บริการที่ยืนยันตัวตนปลอดภัย"| EndUser
+    EndUser -->|"4. ยืนยันตัวตนด้วย ThaID / แจ้งเหตุผิดปกติ"| TechCompany
+    TechCompany -.->|"หากละเลยไม่ทำตามมติ กมช."| PenaltyNode
+    OldRule -.->|"ไม่มีบทลงโทษเฉพาะเรื่อง MFA"| PenaltyNode
