@@ -1,4 +1,4 @@
-import { assetUrl, firstSectionExcerpt, lawType, normalizeLawTitle, sanitizeHtml, sortPosts, toBuddhistDate } from "./utils.js";
+import { assetUrl, firstSectionExcerpt, lawType, normalizeLawTitle, sanitizeHtml, sortPosts, toBuddhistDate } from "./utils.js?v=2026-12-11a";
 
 export function renderList(posts, container, onOpen) {
   const visible = sortPosts(posts);

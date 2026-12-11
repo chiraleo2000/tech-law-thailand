@@ -1,8 +1,8 @@
-import { loadContent, loadManifest, DataLoadError } from "./dataLoader.js";
-import { renderImagePage, renderList, renderPost } from "./renderer.js";
-import { parseHash, startRouter } from "./router.js";
-import { hideStatus, showEmpty, showError, showLoading } from "./ui-states.js";
-import { latestAnnouncementDate, lawType, toBuddhistDate, withinDays } from "./utils.js";
+import { loadContent, loadManifest, DataLoadError } from "./dataLoader.js?v=2026-12-11a";
+import { renderImagePage, renderList, renderPost } from "./renderer.js?v=2026-12-11a";
+import { parseHash, startRouter } from "./router.js?v=2026-12-11a";
+import { hideStatus, showEmpty, showError, showLoading } from "./ui-states.js?v=2026-12-11a";
+import { latestAnnouncementDate, lawType, toBuddhistDate, withinDays } from "./utils.js?v=2026-12-11a";
 
 const status = document.querySelector("#status");
 const listing = document.querySelector("#listing");
