@@ -108,8 +108,11 @@ describe("blog rendering", () => {
   it("classifies law type and keeps announcements inside the selected date window", () => {
     expect(lawType("พรบ.อำนวยความสะดวก")).toBe("พระราชบัญญัติ");
     expect(lawType("ร่างพรฎ.แพลตฟอร์ม")).toBe("ร่างกฎหมาย");
+    expect(lawType("(ร่าง)_กฎกระทรวงแลกเปลี่ยนข้อมูลภาษี_เงินอิเล็กทรอนิกส์")).toBe("ร่างกฎหมาย");
     expect(lawType("ระเบียบแบ่งปันข้อมูล")).toBe("ระเบียบ");
     expect(lawType("หลักเกณฑ์ส่งข้อมูล")).toBe("หลักเกณฑ์");
+    expect(lawType("ประกาศกค_ผู้ถือหุ้นรายใหญ่")).toBe("หลักเกณฑ์");
+    expect(lawType("มติครม_ป้องกันข้อมูลรั่วไหลจากบัญชีผู้ใช้งาน")).toBe("มติคณะรัฐมนตรี");
     const posts = [
       { announcement_date: "2026-09-28" },
       { announcement_date: "2026-07-08" },

@@ -32,10 +32,17 @@ async function loadAll() {
   postView.hidden = true;
   const manifest = await loadManifest();
   const entries = Array.isArray(manifest.entries) ? manifest.entries : [];
-  const documents = await Promise.all(entries.map((entry) => loadContent(entry.path)));
+  const documents = await Promise.all(entries.map(async (entry) => {
+    try {
+      return { entry, document: await loadContent(entry.path) };
+    } catch {
+      // Skip broken/orphan manifest rows so one bad day cannot blank the whole site.
+      return { entry, document: null };
+    }
+  }));
   const seen = new Set();
-  posts = documents.flatMap((document, index) => {
-    const entry = entries[index];
+  posts = documents.flatMap(({ entry, document }) => {
+    if (!document) return [];
     const contentPath = entry.path;
     const listedIds = Array.isArray(entry.ids) ? new Set(entry.ids) : null;
     return (document.posts || [])

@@ -17,11 +17,21 @@ const LAW_TYPES = [
   ["พระราชบัญญัติ", /^(พรบ\.|พ\.ร\.บ\.|พระราชบัญญัติ)/],
   ["พระราชกฤษฎีกา", /^(พรฎ\.|พ\.ร\.ฎ\.|พระราชกฤษฎีกา)/],
   ["ระเบียบ", /^ระเบียบ/],
-  ["หลักเกณฑ์", /^(หลักเกณฑ์|ประกาศ)/],
+  ["มติคณะรัฐมนตรี", /^มติ/],
+  ["หลักเกณฑ์", /^(หลักเกณฑ์|ประกาศ|แนวปฏิบัติ|มาตรฐาน|ขมธอ)/],
 ];
 
+/** Normalize folder-style titles like "(ร่าง)_ประกาศ..." before type matching. */
+export function normalizeLawTitle(title) {
+  return (title || "")
+    .replace(/_/g, " ")
+    .replace(/[()]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function lawType(title) {
-  const name = title || "";
+  const name = normalizeLawTitle(title);
   const found = LAW_TYPES.find(([, pattern]) => pattern.test(name));
   return found ? found[0] : "อื่น ๆ";
 }

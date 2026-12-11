@@ -1,4 +1,4 @@
-import { assetUrl, firstSectionExcerpt, lawType, sanitizeHtml, sortPosts, toBuddhistDate } from "./utils.js";
+import { assetUrl, firstSectionExcerpt, lawType, normalizeLawTitle, sanitizeHtml, sortPosts, toBuddhistDate } from "./utils.js";
 
 export function renderList(posts, container, onOpen) {
   const visible = sortPosts(posts);
@@ -19,7 +19,7 @@ export function renderList(posts, container, onOpen) {
     kind.className = "type-badge";
     kind.textContent = lawType(post.title);
     const title = document.createElement("h2");
-    title.textContent = post.title;
+    title.textContent = normalizeLawTitle(post.title) || post.title;
     card.append(date, kind, title);
     const excerpt = firstSectionExcerpt(post.content_html);
     if (excerpt) {
@@ -47,7 +47,7 @@ export function renderPost(post, container) {
   back.href = "#/";
   back.textContent = "กลับสู่รายการ";
   const title = document.createElement("h2");
-  title.textContent = post.title;
+  title.textContent = normalizeLawTitle(post.title) || post.title;
   const date = document.createElement("p");
   date.className = "announcement-date";
   date.textContent = `วันที่ประกาศ ${toBuddhistDate(post.announcement_date)}`;

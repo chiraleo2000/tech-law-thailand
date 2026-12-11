@@ -36,6 +36,14 @@ def main() -> int:
                 continue
             document = json.loads(content_path.read_text(encoding="utf-8"))
             base = content_path.parent
+            available_ids = {
+                post.get("id")
+                for post in document.get("posts", [])
+                if post.get("id")
+            }
+            for post_id in entry.get("ids") or []:
+                if post_id not in available_ids:
+                    missing.append(f"{content_rel}#id:{post_id}")
             for post in document.get("posts", []):
                 for key in ("infographic_image", "relationship_image"):
                     image = post.get(key) or ""
