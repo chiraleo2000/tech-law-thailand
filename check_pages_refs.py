@@ -19,7 +19,7 @@ def main() -> int:
         missing.append("index.html")
     else:
         for match in REF_RE.findall(index.read_text(encoding="utf-8")):
-            relative = match.removeprefix("./")
+            relative = match.removeprefix("./").split("?", 1)[0]
             if not (ROOT / relative).is_file():
                 missing.append(relative)
 
