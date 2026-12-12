@@ -1,0 +1,39 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:20px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:17px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:17px;
+    classDef citizenSide fill:#F8F9FA,stroke:#0B2545,stroke-width:2px,color:#111827,font-size:17px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:17px;
+
+    CenterLaw["📜 (ร่าง) ขมธอ. 11-25XX v1.2<br/>ใบอนุญาตและหนังสือรับรอง<br/>ในรูปแบบอิเล็กทรอนิกส์"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายและมาตรฐานที่บูรณาการร่วมกัน"]
+        LawA["พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์ 2544<br/>(ม.10 ต้นฉบับ / ม.26 ลายมือชื่อ)"]:::otherLaws
+        LawB["PDPA 2562<br/>(หลักจำกัดข้อมูล / มาตรการความปลอดภัย)"]:::otherLaws
+        LawC["พ.ร.บ. ปฏิบัติราชการทางอิเล็กทรอนิกส์ 2565<br/>/ ระเบียบงานสารบรรณ"]:::otherLaws
+        LawD["NRCA CPS v5.0 / ETSI PAdES<br/>/ ISO 19005-3 (PDF/A-3)"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["หน่วยงานรัฐ/เอกชนผู้ออกใบอนุญาต<br/>และหนังสือรับรอง"]:::techSide
+        TechInfra["ผู้ให้บริการ CA / TSA / ระบบลงนาม<br/>และผู้พัฒนาซอฟต์แวร์"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        User["ประชาชน / ผู้ประกอบการ<br/>เจ้าของเอกสารและข้อมูล"]:::citizenSide
+        Verifier["ผู้รับเอกสาร / เจ้าหน้าที่ผู้ตรวจ"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["สพธอ. (ETDA) ผู้จัดทำมาตรฐาน<br/>/ คณะกรรมการธุรกรรมทางอิเล็กทรอนิกส์"]:::regulatorSide
+    end
+
+    CenterLaw -->|1. ทำให้เอกสารเป็นต้นฉบับและลายมือชื่อเชื่อถือได้| LawA
+    CenterLaw -->|2. บังคับ Data Consistency และพรางข้อมูลส่วนบุคคล| LawB
+    CenterLaw -->|3. รองรับหนังสือรับรองราชการแบบอิเล็กทรอนิกส์| LawC
+    CenterLaw -->|4. อ้างอิงอัลกอริทึมและรูปแบบลายมือชื่อสากล| LawD
+    CenterLaw ==>|5. ออก PDF/A-3 ระดับ U + XML/JSON + PAdES-LT| TechDev
+    CenterLaw ==>|6. ใช้ RSA 3072/ECDSA P-256 + OCSP/CRL + TSA| TechInfra
+    TechDev -->|7. ส่งมอบเอกสารที่ข้อมูลเท่ากับหน้าเอกสาร| User
+    TechDev -->|8. เปิดจุดตรวจสถานะ/เอกสารทดแทน| Verifier
+    Verifier -->|9. ตรวจลายมือชื่อ เส้นทางใบรับรอง และสถานะย้อนหลัง| TechDev
+    User -->|10. ใช้สิทธิตาม PDPA ต่อข้อมูลในไฟล์แนบ| TechDev
+    TechDev -.->|11. ส่งความเห็นต่อร่างภายใน 4 ม.ค. 70| Regulator
+    Regulator -.->|12. ประกาศ ขมธอ. ฉบับจริงและแนวทางย้ายระบบ| TechDev
