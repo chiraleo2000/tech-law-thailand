@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 มติ ครม. 8 ธ.ค. 2569<br/>จัดทำฐานข้อมูลเด็กปฐมวัยแห่งชาติ<br/>สถานะ: มีผลทันที (มอบหมายหน่วยงานรัฐ)"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["สกศ. เป็นเจ้าภาพ ใช้เลข 13 หลักเป็นดัชนี<br/>BDI พัฒนาระบบ/วิเคราะห์ — สพร. เชื่อม GDX + ธรรมาภิบาลข้อมูล<br/>หน่วยงานส่งข้อมูลรายบุคคลภายใต้ MOU ตาม PDPA"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม<br/>• ข้อมูลเด็กกระจาย พม. มท. ศธ. สธ. กทม.<br/>• ไม่มีฐานข้อมูลกลาง<br/>• ครูบันทึกซ้ำหลายระบบ"]:::oldLawClass
+        NewRule["🚀 ใหม่<br/>• ฐานข้อมูลกลางรายบุคคล<br/>• API / Data Exchange + ISO 27001<br/>• นำร่องวิเคราะห์เด็กที่ขาดโอกาส"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 สกศ. / BDI / สพร. / หน่วยงานเจ้าของข้อมูล / ผู้พัฒนาระบบ"]:::techSide
+        EndUser["👤 เด็กปฐมวัยและผู้ปกครอง (เจ้าของข้อมูล)"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 มติไม่กำหนดโทษ — ความรับผิดด้านข้อมูลตาม PDPA<br/>ข้อมูลเด็ก/สุขภาพ = ต้องคุมเข้ม<br/>แหล่งอ้างอิง: สรุปมติ ครม. 8 ธ.ค. 2569 (thaigov.go.th)"]:::penaltyClass
+    end
+    TitleNode -->|ประกาศ/มีมติอย่างเป็นทางการ| CoreEssence
+    CoreEssence -->|รวมข้อมูลที่กระจายเข้าฐานกลาง| OldRule
+    CoreEssence -->|กำหนดบทบาทและมาตรฐานเชื่อมโยง| NewRule
+    NewRule -->|1. ส่งข้อมูลรายบุคคลผ่าน API / GDX| TechCompany
+    NewRule -->|2. ค้นหาเด็กที่ตกหล่นจากบริการรัฐ| EndUser
+    TechCompany -->|3. จัดสิทธิและสวัสดิการตรงตัวบุคคล| EndUser
+    EndUser -->|4. ใช้สิทธิเจ้าของข้อมูลตาม PDPA| TechCompany
+    TechCompany -.->|หากข้อมูลรั่วไหลหรือใช้เกินวัตถุประสงค์| PenaltyNode
+    OldRule -.->|ลดการเก็บซ้ำซ้อนที่เพิ่มจุดเสี่ยง| PenaltyNode

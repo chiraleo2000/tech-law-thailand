@@ -1,0 +1,38 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 มติ ครม. 8 ธ.ค. 2569<br/>การจัดทำฐานข้อมูลเด็กปฐมวัย<br/>(สกศ. เจ้าภาพ / BDI / สพร. GDX)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        L1["พ.ร.บ.การพัฒนาเด็กปฐมวัย<br/>พ.ศ. 2562 ม.14(9) ม.18(8)"]:::otherLaws
+        L2["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>พ.ศ. 2562"]:::otherLaws
+        L3["พ.ร.ฎ.เปิดเผยข้อมูลระหว่างหน่วยงานรัฐ 2569<br/>+ ระเบียบแบ่งปันข้อมูลดิจิทัล 2569"]:::otherLaws
+        L4["พ.ร.บ.รัฐบาลดิจิทัล 2562<br/>+ พ.ร.บ.ไซเบอร์ 2562"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจ / หน่วยงานผู้ดำเนินการ"]
+        T1["สกศ. (เจ้าภาพ) + สถาบันข้อมูลขนาดใหญ่<br/>(พัฒนาระบบ/วิเคราะห์)"]:::techSide
+        T2["สพร. (GDX / Data Governance)<br/>+ หน่วยงานเจ้าของข้อมูล"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ได้รับผลกระทบ"]
+        C1["เด็กปฐมวัย (เจ้าของข้อมูล)"]:::citizenSide
+        C2["ผู้ปกครอง / ครู"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        R1["คณะกรรมการนโยบายการพัฒนาเด็กปฐมวัย<br/>+ คณะกรรมการคุ้มครองข้อมูลส่วนบุคคล"]:::regulatorSide
+    end
+    CenterLaw -->|1. ฐานอำนาจจัดเก็บข้อมูลเด็กปฐมวัย| L1
+    CenterLaw -->|2. กรอบ MOU และข้อมูลอ่อนไหว| L2
+    CenterLaw -->|3. ช่องทางส่งต่อข้อมูลระหว่างหน่วยงาน| L3
+    CenterLaw -->|4. ธรรมาภิบาลข้อมูลและความปลอดภัย| L4
+    CenterLaw ==>|5. สร้างและบริหารฐานข้อมูลกลาง| T1
+    CenterLaw ==>|6. เชื่อมโยงและส่งข้อมูลรายบุคคล| T2
+    T1 -->|7. ได้รับการติดตามสิทธิและสวัสดิการรายบุคคล| C1
+    T2 -->|8. ลดการกรอกข้อมูลซ้ำ| C2
+    T1 -.->|9. รายงานผลนำร่องและการใช้ข้อมูล| R1
+    R1 -.->|10. กำกับนโยบายและการปฏิบัติตาม PDPA| T1
+    C1 -.->|11. ร้องเรียนเมื่อข้อมูลถูกใช้ผิดวัตถุประสงค์| R1
+    T2 -->|12. ให้บริการตามข้อมูลที่ถูกต้องเป็นปัจจุบัน| C1
