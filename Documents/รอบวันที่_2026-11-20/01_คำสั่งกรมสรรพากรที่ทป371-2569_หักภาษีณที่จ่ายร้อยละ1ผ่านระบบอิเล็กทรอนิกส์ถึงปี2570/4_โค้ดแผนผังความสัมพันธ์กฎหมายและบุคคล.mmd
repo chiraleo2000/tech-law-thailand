@@ -1,0 +1,46 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 คำสั่งกรมสรรพากร<br/>ที่ ท.ป. 371/2569<br/>หัก ณ ที่จ่าย 1% ผ่าน e-WHT ถึงปี 2570<br/>(ศูนย์กลางการบังคับใช้)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        Code["ประมวลรัษฎากร<br/>ม.3 เตรส / ม.3 ปัณรส / ม.40"]:::otherLaws
+        MR402["กฎกระทรวง ฉบับที่ 402<br/>(พ.ศ. 2569)"]:::otherLaws
+        TP4["คำสั่ง ท.ป. 4/2528<br/>(ฉบับที่ถูกแก้ 15 จุด)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+        ETA["พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์<br/>พ.ศ. 2544"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        Payer["ผู้จ่ายเงิน: บริษัท / ห้างฯ / บุคคล<br/>ที่มีหน้าที่หัก ณ ที่จ่าย"]:::techSide
+        ERP["ผู้พัฒนา ERP / ระบบบัญชี<br/>ระบบจ่ายเงิน"]:::techSide
+        Bank["ธนาคาร / ผู้ให้บริการ<br/>ระบบ e-Withholding Tax"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Payee["ผู้รับเงิน: ฟรีแลนซ์ ผู้รับจ้างทำของ<br/>ผู้ให้เช่า ผู้รับค่าโฆษณา ผู้ได้รางวัล"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        RD["กรมสรรพากร<br/>(อธิบดี / เจ้าพนักงานประเมิน)"]:::regulatorSide
+    end
+
+    CenterLaw -->|1. ออกโดยอาศัยอำนาจ ม.3 เตรส และวิธีนำส่ง ม.3 ปัณรส| Code
+    CenterLaw -->|2. ปฏิบัติตามช่วงเวลาที่กฎกระทรวงขยายถึง 31 ธ.ค. 2570| MR402
+    CenterLaw -->|3. ยกเลิกและแทนที่ข้อความ 15 จุด| TP4
+    CenterLaw -->|4. ข้อมูลผู้รับเงินในระบบต้องคุ้มครองตามกฎหมาย| PDPA
+    CenterLaw -->|5. หลักฐานการหักภาษีเป็นข้อมูลอิเล็กทรอนิกส์| ETA
+
+    CenterLaw ==>|6. ให้สิทธิหัก 1% เมื่อนำส่งทางอิเล็กทรอนิกส์| Payer
+    Payer ==>|7. ตั้งค่าอัตราและวันหมดอายุของกฎภาษีในระบบ| ERP
+    ERP ==>|8. ส่งคำสั่งจ่ายพร้อมข้อมูลภาษีผ่าน API/ไฟล์| Bank
+    Bank -->|9. โอนเงินสุทธิหลังหักภาษี 1%| Payee
+    Bank -.->|10. นำส่งเงินภาษีและข้อมูลแทนผู้จ่าย| RD
+    Payee -->|11. แจ้งเลขผู้เสียภาษีและตรวจยอดที่ถูกหัก| Payer
+    RD -.->|12. ตรวจสอบและประเมินภาษีหากไม่หักหรือนำส่งไม่ถูกต้อง| Payer
+    Payee -.->|13. ใช้ภาษีที่ถูกหักเป็นเครดิตเมื่อยื่นแบบประจำปี| RD
