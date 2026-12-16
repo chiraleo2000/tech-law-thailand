@@ -1,0 +1,38 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 (ร่าง) กฎกระทรวงรถยนต์รับจ้าง<br/>ผ่านระบบอิเล็กทรอนิกส์ (ฉบับที่ ..) พ.ศ. ....<br/>(ครม. 15 ธ.ค. 2569)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        L1["พ.ร.บ.รถยนต์ พ.ศ. 2522<br/>+ กฎกระทรวงฉบับเดิม 2564"]:::otherLaws
+        L2["พ.ร.ฎ.แพลตฟอร์มดิจิทัล 2565<br/>+ ประกาศ กพธ. แพลตฟอร์มเรียกรถ 2568"]:::otherLaws
+        L3["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>พ.ศ. 2562"]:::otherLaws
+        L4["พ.ร.บ.คอมพิวเตอร์ 2550<br/>+ ร่างประกาศ กขค. ค่า GP"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจ / หน่วยงานผู้ดำเนินการ"]
+        T1["ผู้ให้บริการแอปเรียกรถ<br/>ที่ ขบ. รับรอง"]:::techSide
+        T2["บริษัทเจ้าของฝูงรถ<br/>(นิติบุคคล ≥ 50 คัน)"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ได้รับผลกระทบ"]
+        C1["ผู้ขับที่เช่ารถ<br/>รายวัน/รายเดือน/เช่าซื้อ"]:::citizenSide
+        C2["ผู้โดยสาร"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        R1["กรมการขนส่งทางบก (ขบ.)<br/>+ สตช. / สศช. / กฤษฎีกา"]:::regulatorSide
+    end
+    CenterLaw -->|1. แก้ไขเพิ่มเติมฉบับเดิมตามฐานอำนาจ| L1
+    CenterLaw -->|2. แอปยังต้องทำหน้าที่แพลตฟอร์มดิจิทัล| L2
+    CenterLaw -->|3. คุ้มครองภาพจากกล้องและข้อมูลพิกัด| L3
+    CenterLaw -->|4. log ผู้ให้บริการและผลต่อการแข่งขัน| L4
+    CenterLaw ==>|5. ปรับระบบรองรับรถของนิติบุคคล| T1
+    CenterLaw ==>|6. เปิดให้จดทะเบียนฝูงรถพร้อมกล้อง| T2
+    T2 -->|7. ให้เช่ารถที่จดทะเบียนถูกประเภท| C1
+    T1 -->|8. จับคู่การเดินทางที่ตรวจสอบได้| C2
+    T2 -.->|9. ยื่นจดทะเบียนตามเกณฑ์รถใหม่และ 50 คัน| R1
+    R1 -.->|10. สตช. ขอแบ่งปันพิกัดและภาพเมื่อเกิดเหตุ| T1
+    C2 -.->|11. ร้องเรียนหรือขอความช่วยเหลือ| R1
+    C1 -->|12. ใช้แอปยืนยันตัวตนและรับงาน| T1
