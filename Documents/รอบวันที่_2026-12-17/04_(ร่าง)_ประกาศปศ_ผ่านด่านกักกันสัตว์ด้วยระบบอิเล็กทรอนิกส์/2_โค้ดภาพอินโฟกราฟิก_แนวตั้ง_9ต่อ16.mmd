@@ -1,0 +1,37 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอที (ร่าง) ฉบับใหม่"]
+        TitleNode["📜 ร่างตรวจผ่านด่านกักกันสัตว์ด้วยตู้อัตโนมัติและแอป<br/>กรมปศุสัตว์ — ชุด e-Movement (04/07)<br/>สถานะ: ร่าง รับฟังหลักการ 17 ธ.ค. 2569 – 15 ม.ค. 2570"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ผ่านด่านกักกันสัตว์ได้ด้วยใบอนุญาตอิเล็กทรอนิกส์<br/>สแกนที่ตู้ e-Movement Smart Kiosk หรือแอปมือถือ<br/>บันทึกผลตรวจในระบบแทนการประทับตรากระดาษ"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม (ประกาศ 2558)<br/>• แสดงใบอนุญาตกระดาษ<br/>• ลงนาม+ประทับตราหลังใบอนุญาต<br/>• รายชื่อด่านไม่เป็นปัจจุบัน"]:::oldLawClass
+        NewRule["🚀 ร่างใหม่<br/>• แสดงใบอนุญาตอิเล็กทรอนิกส์<br/>• Smart Kiosk + แอปมือถือ<br/>• บันทึกเวลา/ผลตรวจ/ทำลายเชื้อในระบบ<br/>• ปรับบัญชีด่านให้ตรงเส้นทาง"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่ตามกฎหมาย"]
+        TechCompany["🏢 ผู้ขนส่งสัตว์ + ทีมไอทีที่ดูแลตู้อัตโนมัติ"]:::techSide
+        EndUser["👤 เกษตรกร / ผู้บริโภค"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["⚠️ ร่างไม่กำหนดโทษใหม่ — การไม่ผ่านด่านตามเงื่อนไข<br/>ยังอยู่ภายใต้ พ.ร.บ.โรคระบาดสัตว์ พ.ศ. 2558<br/>สถานะ: ร่าง รับฟังถึง 15 ม.ค. 2570 — law.go.th"]:::penaltyClass
+    end
+
+    TitleNode -->|ประกาศรับฟังหลักการ 17 ธ.ค. 2569| CoreEssence
+    CoreEssence -->|แทนที่/เติมช่องว่างของกฎเดิม| OldRule
+    CoreEssence -->|วางกติกาดิจิทัลใหม่| NewRule
+    NewRule -->|1. กำหนดหน้าที่ใช้ระบบอิเล็กทรอนิกส์| TechCompany
+    NewRule -->|2. ลดเอกสาร ลดเวลา โปร่งใสขึ้น| EndUser
+    TechCompany -->|3. ให้บริการ/ขนส่งตามข้อมูลในระบบ| EndUser
+    EndUser -->|4. แจ้งปัญหาหรือร้องเรียนผ่านช่องทางรัฐ| TechCompany
+    TechCompany -.->|หากกรอกเท็จหรือเลี่ยงเงื่อนไข| PenaltyNode
+    OldRule -.->|ขั้นตอนกระดาษเดิมถูกแทนที่| PenaltyNode

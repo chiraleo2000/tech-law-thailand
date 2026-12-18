@@ -1,0 +1,37 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอที (ร่าง) ฉบับใหม่"]
+        TitleNode["📜 ร่างระเบียบอนุญาตเคลื่อนย้ายในเขตโรคระบาดผ่านระบบ<br/>กรมปศุสัตว์ — ชุด e-Movement (06/07)<br/>สถานะ: ร่าง รับฟังหลักการ 17 ธ.ค. 2569 – 15 ม.ค. 2570"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["อนุญาตเคลื่อนย้ายสัตว์ในเขตโรคระบาดผ่านระบบอิเล็กทรอนิกส์<br/>สัตวแพทย์ต้นทาง–ปลายทางประสานในระบบแทนหนังสือ<br/>แจ้งเฉพาะปลายทาง ไม่ต้องแจ้งทุกอำเภอที่ผ่าน"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม (ระเบียบ 2559)<br/>• ประสานด้วยหนังสือ<br/>• แจ้งทุกจังหวัด/อำเภอที่ผ่าน<br/>• ชื่อใบอนุญาตไม่ตรงแบบ"]:::oldLawClass
+        NewRule["🚀 ร่างใหม่<br/>• ขออนุญาตปลายทางผ่านระบบ<br/>• แจ้งเฉพาะสัตวแพทย์ปลายทาง<br/>• ใบอนุญาตตรงแบบตามกฎหมาย<br/>• คงมาตรการควบคุมโรค"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่ตามกฎหมาย"]
+        TechCompany["🏢 ทีมไอที ปศ. / สัตวแพทย์ผู้อนุมัติ"]:::techSide
+        EndUser["👤 เกษตรกร / ผู้ประกอบการในเขตโรคระบาด"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["⚠️ ระเบียบภายในไม่กำหนดโทษใหม่ — การเคลื่อนย้ายในเขตโรคระบาด<br/>โดยไม่ได้รับอนุญาตยังผิด พ.ร.บ.โรคระบาดสัตว์ พ.ศ. 2558<br/>สถานะ: ร่าง รับฟังถึง 15 ม.ค. 2570 — law.go.th"]:::penaltyClass
+    end
+
+    TitleNode -->|ประกาศรับฟังหลักการ 17 ธ.ค. 2569| CoreEssence
+    CoreEssence -->|แทนที่/เติมช่องว่างของกฎเดิม| OldRule
+    CoreEssence -->|วางกติกาดิจิทัลใหม่| NewRule
+    NewRule -->|1. กำหนดหน้าที่ใช้ระบบอิเล็กทรอนิกส์| TechCompany
+    NewRule -->|2. ลดเอกสาร ลดเวลา โปร่งใสขึ้น| EndUser
+    TechCompany -->|3. ให้บริการ/ขนส่งตามข้อมูลในระบบ| EndUser
+    EndUser -->|4. แจ้งปัญหาหรือร้องเรียนผ่านช่องทางรัฐ| TechCompany
+    TechCompany -.->|หากกรอกเท็จหรือเลี่ยงเงื่อนไข| PenaltyNode
+    OldRule -.->|ขั้นตอนกระดาษเดิมถูกแทนที่| PenaltyNode

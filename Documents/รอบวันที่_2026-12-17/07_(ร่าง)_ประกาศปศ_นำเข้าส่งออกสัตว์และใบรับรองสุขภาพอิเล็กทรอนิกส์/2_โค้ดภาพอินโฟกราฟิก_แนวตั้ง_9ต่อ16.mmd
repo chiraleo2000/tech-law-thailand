@@ -1,0 +1,37 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอที (ร่าง) ฉบับใหม่"]
+        TitleNode["📜 ร่างนำเข้า-ส่งออกสัตว์ รองรับใบรับรองสุขภาพสัตว์อิเล็กทรอนิกส์<br/>กรมปศุสัตว์ — ชุด e-Movement (07/07)<br/>สถานะ: ร่าง รับฟังหลักการ 17 ธ.ค. 2569 – 15 ม.ค. 2570"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["นำเข้า-ส่งออก-นำผ่านสัตว์ รองรับใบรับรองสุขภาพสัตว์<br/>แบบอิเล็กทรอนิกส์ (e-Health Certificate) และคำขอจากระบบที่เชื่อมข้อมูล<br/>ตรวจแหล่งผลิตตามความเสี่ยง + ประชุมทางไกล"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม (ประกาศ 2558)<br/>• Health Certificate ต้นฉบับกระดาษ<br/>• สำเนา + ลงชื่อรับเอกสาร<br/>• ตรวจแหล่งผลิตแบบเดียวทุกสินค้า"]:::oldLawClass
+        NewRule["🚀 ร่างใหม่<br/>• e-Health Certificate ที่ตรวจสอบได้<br/>• คำขอจากระบบที่เชื่อมข้อมูล<br/>• ตรวจตามความเสี่ยง / ทางไกล<br/>• อายุใบแจ้งอนุญาตแยกประเภท"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่ตามกฎหมาย"]
+        TechCompany["🏢 ผู้นำเข้า-ส่งออก + ทีมไอที ปศ."]:::techSide
+        EndUser["👤 ผู้บริโภค / เกษตรกร"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["⚠️ ร่างไม่กำหนดโทษใหม่ — นำเข้าหรือส่งออกโดยไม่ได้รับอนุญาต<br/>ยังผิด พ.ร.บ.โรคระบาดสัตว์ พ.ศ. 2558 (มาตรา 31)<br/>สถานะ: ร่าง รับฟังถึง 15 ม.ค. 2570 — law.go.th"]:::penaltyClass
+    end
+
+    TitleNode -->|ประกาศรับฟังหลักการ 17 ธ.ค. 2569| CoreEssence
+    CoreEssence -->|แทนที่/เติมช่องว่างของกฎเดิม| OldRule
+    CoreEssence -->|วางกติกาดิจิทัลใหม่| NewRule
+    NewRule -->|1. กำหนดหน้าที่ใช้ระบบอิเล็กทรอนิกส์| TechCompany
+    NewRule -->|2. ลดเอกสาร ลดเวลา โปร่งใสขึ้น| EndUser
+    TechCompany -->|3. ให้บริการ/ขนส่งตามข้อมูลในระบบ| EndUser
+    EndUser -->|4. แจ้งปัญหาหรือร้องเรียนผ่านช่องทางรัฐ| TechCompany
+    TechCompany -.->|หากกรอกเท็จหรือเลี่ยงเงื่อนไข| PenaltyNode
+    OldRule -.->|ขั้นตอนกระดาษเดิมถูกแทนที่| PenaltyNode

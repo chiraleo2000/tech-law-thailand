@@ -1,0 +1,39 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 กฎหมายไอที (ร่าง) ฉบับใหม่<br/>ร่างระเบียบเก็บ 2 ปีแล้วลบถาวร ข้อมูลในระบบ e-Movement<br/>(ศูนย์กลางการบังคับใช้ — รับฟังถึง 15 ม.ค. 2570)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+        CompLaw["พ.ร.บ.คอมพิวเตอร์ฯ<br/>(พ.ศ. 2550 และแก้ไขเพิ่มเติม)"]:::otherLaws
+        CyberLaw["พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์ 2544<br/>+ พ.ร.บ.ปฏิบัติราชการทางอิเล็กทรอนิกส์ 2565"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["ทีมไอที / ผู้ดูแลฐานข้อมูลกรมปศุสัตว์"]:::techSide
+        TechInfra["ระบบสำรองข้อมูลและระบบที่เชื่อมโยง"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        User["เกษตรกร / ผู้ประกอบการ (เจ้าของข้อมูล)"]:::citizenSide
+        Victim["ผู้ได้รับผลกระทบหากข้อมูลรั่ว"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["อธิบดีกรมปศุสัตว์ / กองสารวัตรและกักกัน<br/>(ฐาน: พ.ร.บ.โรคระบาดสัตว์ พ.ศ. 2558)"]:::regulatorSide
+    end
+
+    CenterLaw -->|1. หลักจำกัดระยะเวลาเก็บข้อมูลส่วนบุคคล| PDPA
+    CenterLaw -->|2. ข้อมูลข่าวสารส่วนบุคคลของรัฐเก็บเท่าที่จำเป็น| CompLaw
+    CenterLaw -->|3. ข้อมูลอิเล็กทรอนิกส์ใช้เป็นหลักฐานได้จนกว่าจะทำลาย| CyberLaw
+    CenterLaw ==>|4. กำหนดระยะเก็บ 2 ปีและวิธีลบถาวร| TechDev
+    CenterLaw ==>|5. ต้องลบให้ครบทั้ง backup และระบบเชื่อมโยง| TechInfra
+    TechDev -->|6. ลดการเก็บข้อมูลเกินจำเป็น| User
+    TechDev -->|7. ลดความเสียหายหากเกิดเหตุรั่วไหล| Victim
+    User -->|8. ใช้สิทธิขอทราบระยะเก็บข้อมูล| TechDev
+    Victim -->|9. ร้องเรียนหากข้อมูลถูกเก็บเกินกำหนด| TechDev
+    TechDev -.->|10. เสนอรายงานรายการที่จะทำลายเพื่ออนุมัติ| Regulator
+    Regulator -.->|11. อนุมัติการทำลาย หรือสั่งขยายระยะเก็บรายกรณี| TechDev
+    Victim -.->|12. ร้องเรียนต่อ สคส. กรณีละเมิดข้อมูล| Regulator

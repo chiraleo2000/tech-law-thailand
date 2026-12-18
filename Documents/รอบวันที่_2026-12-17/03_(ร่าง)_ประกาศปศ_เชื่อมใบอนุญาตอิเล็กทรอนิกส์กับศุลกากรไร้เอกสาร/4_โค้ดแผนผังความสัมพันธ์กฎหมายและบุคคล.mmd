@@ -1,0 +1,39 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 กฎหมายไอที (ร่าง) ฉบับใหม่<br/>ร่างเชื่อมใบอนุญาตปศุสัตว์กับศุลกากรแบบไร้กระดาษ<br/>(ศูนย์กลางการบังคับใช้ — รับฟังถึง 15 ม.ค. 2570)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+        CompLaw["พ.ร.บ.คอมพิวเตอร์ฯ<br/>(พ.ศ. 2550 และแก้ไขเพิ่มเติม)"]:::otherLaws
+        CyberLaw["พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์ 2544<br/>+ พ.ร.บ.ปฏิบัติราชการทางอิเล็กทรอนิกส์ 2565"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["ผู้นำเข้า-ส่งออก / ตัวแทนออกของ"]:::techSide
+        TechInfra["ผู้พัฒนาซอฟต์แวร์ใบขน / ระบบ NSW"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        User["เกษตรกร / ผู้ประกอบการรายย่อย"]:::citizenSide
+        Victim["ผู้บริโภค (ความปลอดภัยสินค้านำเข้า)"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["กรมปศุสัตว์ / กรมศุลกากร<br/>(ฐาน: พ.ร.บ.โรคระบาดสัตว์ พ.ศ. 2558)"]:::regulatorSide
+    end
+
+    CenterLaw -->|1. ข้อมูลผู้นำเข้า-ส่งออกที่เป็นบุคคลธรรมดาอยู่ภายใต้ PDPA| PDPA
+    CenterLaw -->|2. การปลอมแปลงข้อมูลในระบบอาจเข้าข่ายความผิดคอมพิวเตอร์| CompLaw
+    CenterLaw -->|3. ใบอนุญาตอิเล็กทรอนิกส์มีผลทางกฎหมาย| CyberLaw
+    CenterLaw ==>|4. หน้าที่ตรวจรายการสินค้าควบคุมก่อนพิธีการ| TechDev
+    CenterLaw ==>|5. ขยาย API/ข้อความเชื่อมโยงผ่าน NSW| TechInfra
+    TechDev -->|6. ผ่านพิธีการเร็ว ต้นทุนเอกสารลดลง| User
+    TechDev -->|7. ตรวจสอบย้อนกลับสินค้าเสี่ยงได้ดีขึ้น| Victim
+    User -->|8. ขอเอกสารผ่านระบบ ลดการเดินทาง| TechDev
+    Victim -->|9. แจ้งปัญหาสินค้าไม่ผ่านมาตรฐาน| TechDev
+    TechDev -.->|10. ส่งเลขเอกสารอ้างอิงในใบขนสินค้า| Regulator
+    Regulator -.->|11. ตรวจการใช้รหัส EXEMPT และเปิดพิธีการกระดาษเมื่อระบบล่ม| TechDev
+    Victim -.->|12. ร้องเรียนสินค้าที่หลุดการควบคุม| Regulator
