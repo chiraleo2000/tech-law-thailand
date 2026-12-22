@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 ประกาศ กค. สินเชื่อส่วนบุคคลภายใต้การกำกับ<br/>(ฉบับใหม่ 21 ธ.ค. 2569) ดึง BNPL เข้าระบบใบอนุญาต<br/>บังคับใช้: 22 ธ.ค. 2569"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["'ซื้อก่อน จ่ายทีหลัง' ผ่านแพลตฟอร์มดิจิทัลรายใหญ่<br/>ต้องขอใบอนุญาตจาก รมว.คลัง ผ่าน ธปท. แม้ไม่คิดดอกเบี้ย"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ ฉบับ 30 ก.ค. 2563<br/>• ไม่มีนิยาม BNPL/แพลตฟอร์ม<br/>• คิดอัตราไม่เกิน ป.พ.พ. ไม่ต้องขออนุญาต<br/>• เพดาน 28%"]:::oldLawClass
+        NewRule["🚀 ฉบับ 21 ธ.ค. 2569<br/>• นิยาม BNPL + แพลตฟอร์มมีนัยสำคัญ<br/>• BNPL ต้องขออนุญาตทุกกรณี<br/>• ยื่นใน 60 วันนับแต่ 1 ม.ค. 2570<br/>• ทุน ≥ 50 ล้าน เพิ่มทุนใน 180 วัน"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 แพลตฟอร์มอีคอมเมิร์ซ / ผู้ให้ BNPL<br/>ขอใบอนุญาต ปรับระบบแสดงค่าธรรมเนียม<br/>คุมข้อมูลลูกค้าและความปลอดภัยระบบ"]:::techSide
+        EndUser["👤 ผู้ซื้อออนไลน์<br/>เพดานรวม 28% ต่อปี เห็นค่าใช้จ่ายชัด<br/>ข้อมูลเป็นความลับ ร้องเรียนได้"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่ได้รับอนุญาตหลังพ้นเปลี่ยนผ่าน = ฝ่าฝืน ปว. 58 / ธปท. สั่งแก้ไข ≤ 30 วัน ระงับ หรือเสนอเพิกถอนใบอนุญาต<br/>แหล่งอ้างอิง: ราชกิจจาฯ เล่ม 143 ตอนพิเศษ 298 ง"]:::penaltyClass
+    end
+    TitleNode -->|"ลงราชกิจจาฯ 21 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"ยกเลิกประกาศฉบับ 30 ก.ค. 2563"| OldRule
+    CoreEssence -->|"เพิ่มนิยาม BNPL และแพลตฟอร์มดิจิทัล"| NewRule
+    NewRule -->|"1. ยื่นขออนุญาตผ่าน ธปท. และปรับระบบ"| TechCompany
+    NewRule -->|"2. ได้รับความคุ้มครองแบบสินเชื่อมีใบอนุญาต"| EndUser
+    TechCompany -->|"3. เปิดเผยดอกเบี้ย ค่าธรรมเนียมในขั้นตอนซื้อ"| EndUser
+    EndUser -->|"4. ร้องเรียนหรือถอนความยินยอมเปิดเผยข้อมูล"| TechCompany
+    TechCompany -.->|"หากให้ BNPL โดยไม่ได้รับอนุญาต"| PenaltyNode
+    OldRule -.->|"เดิมช่องว่างให้ BNPL ไม่ต้องขออนุญาต"| PenaltyNode

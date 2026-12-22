@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:24px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:20px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:20px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:20px;
+
+    CenterLaw["📜 ธปท. ว.7717/2569<br/>Cyber Resilience against<br/>AI-enabled Cyberattacks"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายที่บูรณาการร่วม"]
+        Cyber["พ.ร.บ.ไซเบอร์ พ.ศ. 2562<br/>(CII ภาคการเงิน)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562"]:::otherLaws
+        ITRisk["หลักเกณฑ์ IT Risk / IT Outsourcing ของ ธปท."]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 สถาบันการเงินและผู้ให้บริการไอที"]
+        FI["ธนาคารพาณิชย์ / SFI (บอร์ด + CISO)"]:::techSide
+        Vendor["ผู้ให้บริการไอทีภายนอก / ผู้ขายซอฟต์แวร์"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชน"]
+        Customer["ลูกค้าธนาคาร / เจ้าของข้อมูล"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับและเครือข่าย"]
+        BOT["ธนาคารแห่งประเทศไทย<br/>ฝ่ายกำกับความเสี่ยงไอที"]:::regulatorSide
+        TBCERT["TB-CERT<br/>(เครือข่ายแลกเปลี่ยนภัยคุกคาม)"]:::regulatorSide
+    end
+    CenterLaw -->|"1. สอดคล้องการรับมือและแจ้งเหตุของ CII"| Cyber
+    CenterLaw -->|"2. ลดเหตุรั่วไหลที่ต้องแจ้ง สคส. ใน 72 ชม."| PDPA
+    CenterLaw -->|"3. ใช้ควบคู่และยกระดับเกณฑ์เดิม"| ITRisk
+    CenterLaw ==>|"4. ทำ SBOM, patch อัตโนมัติ, immutable backup"| FI
+    FI -->|"5. บังคับในสัญญาให้แจ้งเหตุและช่องโหว่โดยเร็ว"| Vendor
+    Vendor -->|"6. ส่ง SBOM และแจ้งช่องโหว่ที่มีนัยสำคัญ"| FI
+    FI -->|"7. ปกป้องข้อมูลและกู้คืนบริการได้"| Customer
+    FI -->|"8. แลกเปลี่ยนข้อมูลภัยคุกคามและแนวปฏิบัติ"| TBCERT
+    FI -.->|"9. ถือปฏิบัติและพร้อมให้ตรวจสอบ"| BOT
+    BOT -.->|"10. ตรวจสอบและกำกับตามอำนาจเดิม"| FI
+    Customer -.->|"11. แจ้งธุรกรรมหรือเหตุผิดปกติ"| FI

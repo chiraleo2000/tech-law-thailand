@@ -1,0 +1,38 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:24px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:20px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:20px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:20px;
+
+    CenterLaw["📜 ประกาศ กค. ตาม ปว. 58<br/>สินเชื่อส่วนบุคคลภายใต้การกำกับ (2569)<br/>+ BNPL บนแพลตฟอร์มดิจิทัล"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายที่บูรณาการร่วม"]
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562"]:::otherLaws
+        DPS["พ.ร.ฎ.แพลตฟอร์มดิจิทัล 2565 (ETDA)<br/>/ (ร่าง) พ.ร.บ.เศรษฐกิจแพลตฟอร์ม"]:::otherLaws
+        Credit["พ.ร.บ.ธุรกิจข้อมูลเครดิต"]:::otherLaws
+        CCA["พ.ร.บ.คอมพิวเตอร์ฯ (ลักษณะต้องห้าม)"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจ"]
+        Platform["แพลตฟอร์มตลาดสินค้าออนไลน์รายใหญ่"]:::techSide
+        BNPLCo["ผู้ให้บริการ BNPL / Non-bank"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชน"]
+        Buyer["ผู้ซื้อสินค้าออนไลน์ / ผู้กู้ BNPL"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับ"]
+        MOF["รัฐมนตรีว่าการกระทรวงการคลัง<br/>(ผู้อนุญาต)"]:::regulatorSide
+        BOT["ธนาคารแห่งประเทศไทย<br/>(รับคำขอ กำกับ ตรวจสอบ)"]:::regulatorSide
+    end
+    CenterLaw -->|"1. ข้อมูลผู้บริโภคต้องเป็นความลับ เปิดเผยเมื่อยินยอมเป็นหนังสือ"| PDPA
+    CenterLaw -->|"2. นิยามบริการแพลตฟอร์มดิจิทัลสอดคล้องกัน"| DPS
+    CenterLaw -->|"3. ส่งข้อมูลเครดิตได้ตามกฎหมาย"| Credit
+    CenterLaw -->|"4. ผู้ต้องโทษความผิดคอมพิวเตอร์เป็นกรรมการไม่ได้"| CCA
+    CenterLaw ==>|"5. ต้องขออนุญาตแม้คิดดอกเบี้ย 0%"| BNPLCo
+    CenterLaw ==>|"6. ใช้เกณฑ์แพลตฟอร์มที่มีนัยสำคัญต่อประชาชน"| Platform
+    Platform -->|"7. เชื่อมการผ่อนชำระในขั้นตอน checkout"| BNPLCo
+    BNPLCo -->|"8. เปิดเผยค่าธรรมเนียมและคิดรวมไม่เกิน 28% ต่อปี"| Buyer
+    Buyer -->|"9. ใช้สิทธิร้องเรียนและโต้แย้งตามเกณฑ์ ธปท."| BNPLCo
+    BNPLCo -.->|"10. ยื่นคำขอใน 60 วันนับแต่ 1 ม.ค. 2570 และรายงาน"| BOT
+    BOT -.->|"11. เสนอความเห็นภายใน 60 วันทำการ"| MOF
+    BOT -.->|"12. สั่งแก้ไข ระงับ หรือเสนอเพิกถอน"| BNPLCo

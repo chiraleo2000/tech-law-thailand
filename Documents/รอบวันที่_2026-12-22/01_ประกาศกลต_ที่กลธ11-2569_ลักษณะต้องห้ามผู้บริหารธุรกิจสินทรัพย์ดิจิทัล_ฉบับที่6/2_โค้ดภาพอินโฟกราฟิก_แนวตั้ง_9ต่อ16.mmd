@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 ประกาศ ก.ล.ต. ที่ กลธ. 11/2569<br/>ลักษณะต้องห้ามกรรมการ/ผู้บริหาร ธุรกิจสินทรัพย์ดิจิทัล (ฉบับที่ 6)<br/>บังคับใช้: 16 ธ.ค. 2569"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ยกเลิกข้อ 20–22 ของ กลธ. 18/2561<br/>เลิก 'คณะกรรมการวินัย' ในประกาศ ย้ายไปใช้กลไกระดับสำนักงาน ก.ล.ต."]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ กลธ. 18/2561 เดิม<br/>• คณะกรรมการ ≤ 5 คน (คนนอก)<br/>• ต้องเสนอคณะกรรมการก่อนพัก/เพิกถอน<br/>• มีข้อยกเว้นข้อ 22"]:::oldLawClass
+        NewRule["🚀 หลัง กลธ. 11/2569<br/>• ไม่มีคณะกรรมการในประกาศ<br/>• ใช้คณะผู้ให้ความเห็นระดับสำนักงาน<br/>• ลักษณะต้องห้าม + โทษคงเดิม"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ผู้ประกอบธุรกิจสินทรัพย์ดิจิทัล<br/>กรรมการ / ผู้บริหาร / Compliance<br/>เตรียมชี้แจงตั้งแต่ชั้นสำนักงาน"]:::techSide
+        EndUser["👤 ผู้ลงทุนสินทรัพย์ดิจิทัล<br/>มาตรฐานคุณสมบัติผู้บริหารเท่าเดิม<br/>กระบวนการกำกับมีประสิทธิภาพขึ้น"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 คงเดิม: ปฏิเสธ/พัก/เพิกถอนความเห็นชอบ ห้ามปฏิบัติหน้าที่ไม่เกิน 10 ปี<br/>แหล่งอ้างอิง: law.go.th / publish.sec.or.th (8084p_r)"]:::penaltyClass
+    end
+    TitleNode -->|"คณะกรรมการ ก.ล.ต. ออกประกาศ 1 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"ยกเลิกข้อ 20–22 ของฉบับปี 2561"| OldRule
+    CoreEssence -->|"ปรับกลไกพิจารณาให้เป็นมาตรฐานเดียว"| NewRule
+    NewRule -->|"1. ปรับขั้นตอนชี้แจงและอุทธรณ์"| TechCompany
+    NewRule -->|"2. ได้ผู้บริหารที่ผ่านเกณฑ์เดิม"| EndUser
+    TechCompany -->|"3. ให้บริการโดยผู้บริหารที่ซื่อสัตย์รอบคอบ"| EndUser
+    EndUser -->|"4. ร้องเรียนพฤติกรรมไม่เหมาะสม"| TechCompany
+    TechCompany -.->|"หากกรรมการ/ผู้บริหารมีลักษณะต้องห้าม"| PenaltyNode
+    OldRule -.->|"บทลงโทษเดิมยังคงใช้"| PenaltyNode

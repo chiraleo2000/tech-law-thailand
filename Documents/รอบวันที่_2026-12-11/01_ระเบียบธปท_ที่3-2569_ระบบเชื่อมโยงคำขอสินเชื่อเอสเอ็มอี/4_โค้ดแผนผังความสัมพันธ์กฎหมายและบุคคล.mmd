@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:24px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:20px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:20px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:20px;
+
+    CenterLaw["📜 ระเบียบ ธปท. ที่ 3/2569<br/>SMEs Credit Portal<br/>(ศูนย์กลางการบังคับใช้)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายที่บูรณาการร่วม"]
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562"]:::otherLaws
+        ETA["กฎหมายธุรกรรมทางอิเล็กทรอนิกส์<br/>(ประกาศ กพธ. แปลงเอกสาร)"]:::otherLaws
+        PV58["ประกาศ กค. ตาม ปว. 58<br/>(นิยาม Non-bank)"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ผู้ให้สินเชื่อและทีมไอที"]
+        Lender["ธนาคาร / SFI / Non-bank"]:::techSide
+        RightsMgr["ผู้จัดการสิทธิ / ผู้ปฏิบัติงาน"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ผู้ใช้บริการ"]
+        SME["ผู้ประกอบการ SMEs (ผู้ขอสินเชื่อ)"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ ผู้กำกับและผู้ให้บริการระบบ"]
+        BOT["ธนาคารแห่งประเทศไทย<br/>(ผู้ให้บริการระบบ ไม่ใช่ผู้ให้กู้)"]:::regulatorSide
+    end
+    CenterLaw -->|"1. ต้องมีฐานกฎหมายและคุ้มครองข้อมูลส่วนบุคคล"| PDPA
+    CenterLaw -->|"2. แปลงเอกสารเป็นข้อมูลอิเล็กทรอนิกส์ตามประกาศ กพธ."| ETA
+    CenterLaw -->|"3. อ้างนิยามผู้ประกอบธุรกิจที่มิใช่สถาบันการเงิน"| PV58
+    CenterLaw ==>|"4. ต้องยื่น SCP1-4 และใช้ข้อมูลเพื่อพิจารณาสินเชื่อเท่านั้น"| Lender
+    CenterLaw ==>|"5. สิทธิเท่าที่จำเป็น ห้ามแชร์รหัส ห้ามล็อกอินซ้อน"| RightsMgr
+    SME -->|"6. ส่งคำขอตรงหรือตอบรับความสนใจจากกระดานกลาง"| Lender
+    Lender -->|"7. ติดต่อ ขอเอกสาร เสนอเงื่อนไขสินเชื่อ"| SME
+    RightsMgr -->|"8. การกระทำในระบบถือเป็นการกระทำของผู้ให้สินเชื่อ"| Lender
+    Lender -.->|"9. แจ้งเหตุเข้าถึงโดยมิชอบหรือข้อมูลรั่วไหลโดยเร็ว"| BOT
+    BOT -.->|"10. สั่งแก้ไข จำกัดหรือระงับบัญชีและสิทธิ"| Lender
+    SME -.->|"11. ถอนความยินยอมผ่านช่องทางของระบบ"| BOT

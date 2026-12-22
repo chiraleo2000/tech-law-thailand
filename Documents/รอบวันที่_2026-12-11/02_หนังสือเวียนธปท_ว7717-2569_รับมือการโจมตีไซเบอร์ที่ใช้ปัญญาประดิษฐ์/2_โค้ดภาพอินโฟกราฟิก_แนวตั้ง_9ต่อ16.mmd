@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 หนังสือเวียน ธปท. ว.7717/2569<br/>รับมือการโจมตีไซเบอร์ที่ใช้ AI<br/>ลงวันที่ 11 ธ.ค. 2569"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["AI ทำให้ช่องโหว่ถูกพบเร็วและโจมตีเร็วขึ้น<br/>ธปท. สั่งสถาบันการเงินยกระดับ 7 เรื่อง ให้รับมือได้เร็วและอัตโนมัติ"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เกณฑ์ IT Risk เดิม<br/>• ทะเบียนทรัพย์สินทั่วไป<br/>• ปิดช่องโหว่ตามความรุนแรง<br/>• BCP/DR ทั่วไป"]:::oldLawClass
+        NewRule["🚀 ยกระดับใหม่<br/>• SBOM + Cyber exposure<br/>• Patch อัตโนมัติตามความเสี่ยง<br/>• ควบคุมเหตุอัตโนมัติ<br/>• Immutable backup + Clean recovery"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ธนาคาร / SFI / ทีม CISO<br/>บอร์ดต้องกำกับ จัดงบและคน<br/>สัญญา outsource ต้องแจ้งเหตุเร็ว"]:::techSide
+        EndUser["👤 ลูกค้าธนาคาร<br/>ข้อมูลปลอดภัยขึ้น<br/>บริการกู้คืนได้แม้ถูกโจมตีหนัก"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่มีโทษใหม่ในหนังสือเวียน แต่ต้อง 'ถือปฏิบัติ' — ธปท. ตรวจสอบผ่านอำนาจกำกับเดิม<br/>แหล่งอ้างอิง: ธปท. FIPCS ว.7717/2569"]:::penaltyClass
+    end
+    TitleNode -->|"ธปท. สั่งให้ทราบและถือปฏิบัติ"| CoreEssence
+    CoreEssence -->|"ต่อยอดจากหลักเกณฑ์ IT Risk เดิม"| OldRule
+    CoreEssence -->|"เพิ่มแนวทาง 7 เรื่องรับมือ AI"| NewRule
+    NewRule -->|"1. ทำ SBOM ปิดช่องโหว่เร็ว ควบคุมเหตุอัตโนมัติ"| TechCompany
+    NewRule -->|"2. ลดความเสี่ยงข้อมูลรั่วและบริการล่ม"| EndUser
+    TechCompany -->|"3. กู้คืนบริการจากข้อมูลสำรองที่แก้ไม่ได้"| EndUser
+    EndUser -->|"4. รายงานธุรกรรมผิดปกติที่พบ"| TechCompany
+    TechCompany -.->|"หากไม่ยกระดับตามแนวทาง"| PenaltyNode
+    OldRule -.->|"เกณฑ์เดิมไม่ครอบคลุมการโจมตีด้วย AI"| PenaltyNode

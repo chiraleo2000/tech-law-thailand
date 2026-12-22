@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:24px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:20px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:20px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:20px;
+
+    CenterLaw["📜 ธปท. ว.7716/2569<br/>Quantum safe / PQC<br/>(ศูนย์กลางการบังคับใช้)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายที่บูรณาการร่วม"]
+        Cyber["พ.ร.บ.ไซเบอร์ พ.ศ. 2562<br/>(สกมช. Quantum-Ready 2030)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล ม.37"]:::otherLaws
+        PSA["พ.ร.บ.ระบบการชำระเงิน พ.ศ. 2560"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ผู้ให้บริการทางการเงินและไอที"]
+        FI["ธนาคาร / SFI / บริษัทแม่กลุ่มการเงิน"]:::techSide
+        EPay["ผู้ให้บริการชำระเงินที่มิใช่สถาบันการเงิน"]:::techSide
+        Vendor["ผู้ขาย HSM / PKI / Core banking"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชน"]
+        Customer["ลูกค้า / เจ้าของข้อมูลทางการเงิน"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับ"]
+        BOT["ธนาคารแห่งประเทศไทย<br/>ฝ่ายกำกับความเสี่ยงไอที"]:::regulatorSide
+    end
+    CenterLaw -->|"1. สอดรับนโยบาย Quantum-Ready ระดับประเทศ"| Cyber
+    CenterLaw -->|"2. มาตรการความปลอดภัยที่เหมาะสมต่อข้อมูลระยะยาว"| PDPA
+    CenterLaw -->|"3. ครอบคลุมผู้ให้บริการชำระเงินที่กำกับตาม พ.ร.บ."| PSA
+    CenterLaw ==>|"4. ตั้งโครงการเชิงกลยุทธ์ ทำ CBOM และแผน PQC"| FI
+    CenterLaw ==>|"5. ใช้แนวทางเดียวกันกับผู้ให้บริการชำระเงิน"| EPay
+    FI -->|"6. ขอแผน PQC และเตรียมทางสำรองหากเปลี่ยนไม่ทัน"| Vendor
+    Vendor -->|"7. ส่งมอบอัลกอริทึม PQC และ crypto-agility"| FI
+    FI -->|"8. ปกป้องข้อมูลจาก Harvest Now Decrypt Later"| Customer
+    FI -.->|"9. ถือปฏิบัติและพร้อมให้ติดตามความคืบหน้า"| BOT
+    BOT -.->|"10. กำกับและตรวจสอบตามอำนาจเดิม"| FI
+    Customer -->|"11. ใช้บริการ e-Payment ที่ปลอดภัยระยะยาว"| EPay

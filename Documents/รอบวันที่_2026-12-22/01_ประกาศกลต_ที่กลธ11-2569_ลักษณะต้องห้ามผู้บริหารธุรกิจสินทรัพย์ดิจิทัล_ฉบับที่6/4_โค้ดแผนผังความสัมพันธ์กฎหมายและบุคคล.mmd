@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:24px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:20px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:20px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:20px;
+
+    CenterLaw["📜 กลธ. 11/2569 (ฉบับที่ 6)<br/>ลักษณะต้องห้ามกรรมการ/ผู้บริหาร<br/>ธุรกิจสินทรัพย์ดิจิทัล"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายที่บูรณาการร่วม"]
+        DADecree["พ.ร.ก.การประกอบธุรกิจสินทรัพย์ดิจิทัล 2561"]:::otherLaws
+        APA["พ.ร.บ.วิธีปฏิบัติราชการทางปกครอง 2539"]:::otherLaws
+        Base["กลธ. 18/2561 (ฉบับประมวล)"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจ"]
+        DABiz["ศูนย์ซื้อขาย / โบรกเกอร์ / ผู้รับฝากสินทรัพย์ดิจิทัล"]:::techSide
+        Exec["กรรมการ / ผู้บริหาร (รวม CTO/CISO)"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชน"]
+        Investor["ผู้ลงทุนสินทรัพย์ดิจิทัล"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับ"]
+        SECOffice["สำนักงาน ก.ล.ต.<br/>(สั่งการชั้นต้น + คณะผู้ให้ความเห็น)"]:::regulatorSide
+        SECBoard["คณะกรรมการ ก.ล.ต.<br/>(พิจารณาอุทธรณ์)"]:::regulatorSide
+    end
+    CenterLaw -->|"1. ออกตามอำนาจ ม.10(1) ม.28 ม.30"| DADecree
+    CenterLaw -->|"2. ยกเลิกข้อ 20–22 ของฉบับเดิม"| Base
+    CenterLaw -->|"3. สิทธิชี้แจงคุ้มครองตามกฎหมายวิธีปฏิบัติราชการ"| APA
+    CenterLaw ==>|"4. ลักษณะต้องห้ามและหน้าที่ข้อ 14 คงเดิม"| Exec
+    DABiz -->|"5. แต่งตั้งและรายงานภายใน 7 วันทำการ"| Exec
+    Exec -->|"6. บริหารด้วยความซื่อสัตย์และรอบคอบ"| Investor
+    Investor -.->|"7. ร้องเรียนพฤติกรรมไม่เหมาะสม"| SECOffice
+    SECOffice -.->|"8. ปฏิเสธ พัก เพิกถอน ห้ามไม่เกิน 10 ปี"| Exec
+    Exec -.->|"9. อุทธรณ์คำสั่งของสำนักงาน"| SECBoard
+    SECBoard -->|"10. ออกประกาศและเห็นชอบหลักการ"| CenterLaw

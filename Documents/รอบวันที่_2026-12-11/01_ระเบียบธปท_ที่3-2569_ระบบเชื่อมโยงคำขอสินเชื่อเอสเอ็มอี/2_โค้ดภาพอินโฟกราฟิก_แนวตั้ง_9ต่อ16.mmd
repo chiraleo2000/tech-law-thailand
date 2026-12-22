@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 ระเบียบ ธปท. ที่ 3/2569<br/>ระบบ SMEs Credit Portal<br/>มีผล 18 ธ.ค. 2569 (เปิดทางการ ม.ค. 2570)"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ธปท. เปิดแพลตฟอร์มกลางจับคู่คำขอสินเชื่อ SMEs กับผู้ให้สินเชื่อ<br/>เข้าถึงข้อมูลได้ตามความยินยอม ใช้เพื่อพิจารณาสินเชื่อเท่านั้น"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ สภาพเดิม<br/>• ยื่นกู้ทีละธนาคาร<br/>• ไม่มีช่องทางข้อมูลกลาง<br/>• ไม่มีกติกาจำกัดการใช้ข้อมูลร่วม"]:::oldLawClass
+        NewRule["🚀 กติกาใหม่<br/>• กระดานกลาง + ส่งตรง<br/>• สิทธิเท่าที่จำเป็น + ยินยอมก่อน<br/>• ห้ามใช้ข้อมูลทำการตลาด<br/>• แจ้งเหตุรั่วไหลต่อ ธปท."]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ธนาคาร / Non-bank / ทีมไอที<br/>ตั้งผู้จัดการสิทธิ คุมบัญชี<br/>ห้ามแชร์รหัส ห้ามล็อกอินซ้อน"]:::techSide
+        EndUser["👤 ผู้ประกอบการ SMEs<br/>ยื่นครั้งเดียวถึงหลายราย<br/>เลือกได้ว่าใครเห็นข้อมูล ถอนยินยอมได้"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ฝ่าฝืน: ธปท. สั่งชี้แจง/แก้ไข จำกัดหรือระงับบัญชีและสิทธิ ได้ทันทีกรณีฉุกเฉิน<br/>แหล่งอ้างอิง: ธปท. FIPCS (ว.7722/2569)"]:::penaltyClass
+    end
+    TitleNode -->|"ธปท. ออกระเบียบอาศัย ม.8 พ.ร.บ.ธปท."| CoreEssence
+    CoreEssence -->|"แทนที่การยื่นกู้แยกรายแบบเดิม"| OldRule
+    CoreEssence -->|"กำหนดกติกาการเข้าถึงและใช้ข้อมูล"| NewRule
+    NewRule -->|"1. ต้องคุมสิทธิ คุมเครื่อง และแจ้งเหตุ"| TechCompany
+    NewRule -->|"2. ได้ช่องทางกลางและสิทธิยินยอม"| EndUser
+    TechCompany -->|"3. ติดต่อเสนอเงื่อนไขหลังได้รับยินยอม"| EndUser
+    EndUser -->|"4. ตอบรับความสนใจหรือถอนความยินยอม"| TechCompany
+    TechCompany -.->|"หากใช้ข้อมูลผิดวัตถุประสงค์หรือรั่วไหล"| PenaltyNode
+    OldRule -.->|"เดิมไม่มีมาตรการกำกับการใช้ข้อมูลร่วม"| PenaltyNode
