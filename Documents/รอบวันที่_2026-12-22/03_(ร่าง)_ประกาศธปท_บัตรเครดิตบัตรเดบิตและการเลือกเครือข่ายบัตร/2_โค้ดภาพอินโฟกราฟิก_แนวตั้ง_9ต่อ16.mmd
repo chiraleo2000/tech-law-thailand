@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 (ร่าง) ประกาศ ธปท. ที่ xx/2569<br/>บัตรเครดิต บัตรเดบิต และการเลือกใช้ระบบเครือข่ายบัตร<br/>รับฟัง 22 ธ.ค. 69 – 20 ม.ค. 70"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["เปิดให้เลือกเครือข่ายบัตรและเทคโนโลยีได้ยืดหยุ่น<br/>รองรับ digital wallet และการเข้ารหัส<br/>คุมค่าธรรมเนียมให้โปร่งใส ส่งเสริมการแข่งขัน"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม สนช. 12/2561 + 13/2561<br/>• เฉพาะบัตรเดบิตในประเทศ<br/>• บังคับมาตรฐานชิปการ์ดกลาง<br/>• ใช้เครือข่ายบัตรเดบิตในประเทศ"]:::oldLawClass
+        NewRule["🚀 ตามร่างใหม่<br/>• ครอบคลุมบัตรเครดิต + เดบิต<br/>• บัตรหลายเครือข่ายได้ ร้านค้าเลือกเครือข่าย<br/>• ห้ามเก็บค่าธรรมเนียมเพิ่มจากบัตรหลายเครือข่าย"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ผู้ออกบัตร / Acquirer / Payment Gateway<br/>รองรับทุกเครือข่ายในประเทศ<br/>ระบบเลือกลำดับเครือข่าย (60 วัน)"]:::techSide
+        EndUser["👤 ร้านค้าและผู้ถือบัตร<br/>เลือกเครือข่ายที่ต้นทุนต่ำ<br/>เห็นค่าธรรมเนียมชัดเจน"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ฝ่าฝืน: มาตรการตาม พ.ร.บ.ระบบการชำระเงิน 2560 (สั่งแก้ไข/ระงับ/เพิกถอน)<br/>แหล่งอ้างอิง: law.go.th แบบรับฟัง 9134"]:::penaltyClass
+    end
+    TitleNode -->|"ธปท. เปิดรับฟังร่าง 22 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"ยกเลิก สนช. 12/2561 และ 13/2561"| OldRule
+    CoreEssence -->|"ปรับให้ยืดหยุ่นตามเทคโนโลยีใหม่"| NewRule
+    NewRule -->|"1. รองรับทุกเครือข่ายและให้ร้านค้าเลือก"| TechCompany
+    NewRule -->|"2. ได้สิทธิเลือกเครือข่ายและข้อมูลค่าธรรมเนียม"| EndUser
+    TechCompany -->|"3. ให้บริการรับบัตรด้วยต้นทุนโปร่งใส"| EndUser
+    EndUser -->|"4. แจ้งลำดับเครือข่ายที่ต้องการ"| TechCompany
+    TechCompany -.->|"หากจำกัดสิทธิเลือกเครือข่ายหรือเก็บค่าธรรมเนียมเกิน"| PenaltyNode
+    OldRule -.->|"มาตรฐานชิปกลางแบบเดิมสิ้นผล"| PenaltyNode

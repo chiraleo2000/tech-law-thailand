@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 (ร่าง) หลักการ ก.ล.ต. อนรด. 90/2569<br/>Travel Rule สำหรับ ICO portal<br/>รับฟังถึง 21 ม.ค. 70 | มีผลภายใน 180 วันหลังประกาศ"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ICO portal ที่โอน/รับโอนสินทรัพย์ดิจิทัลของลูกค้า<br/>ต้องส่ง-เก็บข้อมูลผู้โอนและผู้รับโอนทุกธุรกรรม<br/>เทียบเท่าผู้ประกอบธุรกิจสินทรัพย์ดิจิทัล"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ ปัจจุบัน<br/>• Travel Rule ใช้กับผู้ประกอบธุรกิจ DA เท่านั้น<br/>• ICO portal ยังไม่มีเกณฑ์เฉพาะ<br/>• ไม่มีการตรวจกระเป๋า Self-hosted"]:::oldLawClass
+        NewRule["🚀 ตามหลักการ<br/>• < 3 หมื่นบาท: ชื่อ + เลขกระเป๋า<br/>• ≥ 3 หมื่นบาท: ที่อยู่ วันเกิด เลขประจำตัว<br/>• ตรวจ Sanctions List + เก็บข้อมูล 5 ปี"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ICO portal<br/>นโยบายผ่านบอร์ด + Analytics Tool<br/>พิสูจน์เจ้าของ Self-hosted Wallet"]:::techSide
+        EndUser["👤 ผู้ลงทุนจองซื้อโทเคน<br/>อาจต้องยืนยันกระเป๋าเมื่อโอน ≥ 3 หมื่นบาท<br/>ได้ตลาดที่โปร่งใสขึ้น"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่ใช้ประโยชน์สินทรัพย์ได้ หากข้อมูลไม่ครบ/ติด Sanctions List<br/>ฝ่าฝืน: มาตรการทางปกครองของ ก.ล.ต. | แหล่งอ้างอิง: sec.or.th hearing902569"]:::penaltyClass
+    end
+    TitleNode -->|"ก.ล.ต. เปิดรับฟัง 22 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"ขยาย Travel Rule จากผู้ประกอบธุรกิจ DA"| OldRule
+    CoreEssence -->|"เทียบมาตรฐาน FATF ก่อนประเมิน APG ปี 2571"| NewRule
+    NewRule -->|"1. ทำระบบส่ง-ตรวจ-เก็บข้อมูลการโอน"| TechCompany
+    NewRule -->|"2. ให้ข้อมูลประกอบการโอนครบถ้วน"| EndUser
+    TechCompany -->|"3. ส่งคำสั่งโอนพร้อมข้อมูลไป VASP ปลายทาง"| EndUser
+    EndUser -->|"4. พิสูจน์ความเป็นเจ้าของกระเป๋า"| TechCompany
+    TechCompany -.->|"หากข้อมูลไม่ครบหรือผู้โอนติด Sanctions"| PenaltyNode
+    OldRule -.->|"ช่องว่างเดิมเสี่ยงถูกใช้ฟอกเงิน"| PenaltyNode

@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:18px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:15px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:15px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:15px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:15px;
+    CenterLaw["📜 (ร่าง) พ.ร.บ.การออกแบบที่เป็นสากล<br/>พ.ศ. ....<br/>(กฎหมายกลางด้านการเข้าถึง)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        Law1["พ.ร.บ.ส่งเสริมและพัฒนาคุณภาพชีวิตคนพิการ<br/>พ.ศ. 2550"]:::otherLaws
+        Law2["PDPA พ.ศ. 2562<br/>(ม.26 ข้อมูลความพิการ)"]:::otherLaws
+        Law3["พ.ร.บ.รัฐบาลดิจิทัล พ.ศ. 2562<br/>+ มาตรฐานเว็บไซต์ภาครัฐ สพร."]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        Tech1["นักพัฒนาเว็บไซต์ / แอป / แพลตฟอร์ม"]:::techSide
+        Tech2["สถาบันการศึกษา / ผู้ผลิตสื่อการเรียนรู้"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Cit1["คนพิการ / ผู้สูงอายุ / เด็ก"]:::citizenSide
+        Cit2["ผู้ดูแล / ประชาชนทั่วไป"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["คณะกรรมการกำกับและส่งเสริม UD<br/>+ คณะอนุกรรมการ / พก."]:::regulatorSide
+    end
+    CenterLaw -->|"1. รับรองสิทธิเข้าถึงด้วยมาตรฐานกลาง"| Law1
+    CenterLaw -->|"2. ข้อมูลความพิการเป็นข้อมูลอ่อนไหว"| Law2
+    CenterLaw -->|"3. อ้างอิงทำมาตรฐานการเข้าถึงดิจิทัล"| Law3
+    CenterLaw ==>|"4. ต้องผ่านมาตรฐานการเข้าถึงข้อมูลและดิจิทัล"| Tech1
+    CenterLaw ==>|"5. ออกแบบการเรียนรู้แบบสากล (UDL)"| Tech2
+    Tech1 -->|"6. ใช้บริการได้อย่างอิสระและปลอดภัย"| Cit1
+    Cit1 -->|"8. แจ้งปัญหาการเข้าถึง"| Tech1
+    Tech1 -->|"7. ได้บริการที่ใช้ง่ายสำหรับทุกคน"| Cit2
+    Cit2 -->|"9. เสนอความเห็นต่อการออกแบบ"| Tech1
+    Tech1 -.->|"10. รายงานแผนปรับปรุงการเข้าถึง"| Regulator
+    Regulator -.->|"11. ตรวจสอบ สั่งแก้ไข ปรับทางปกครอง"| Tech1
+    Cit2 -.->|"12. ร้องเรียนกรณีถูกละเลย"| Regulator

@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 (ร่าง) หลักการ ธปท.<br/>การรายงานข้อมูลด้านการชำระเงินต่อ ธปท.<br/>รับฟังถึง 20 ม.ค. 70 | ส่งงวดแรก ก.ค. 70"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ยกเครื่องการส่งข้อมูลจากผู้ให้บริการชำระเงิน<br/>4 กลุ่มข้อมูล 27 Data Entity<br/>ส่ง CSV/Excel ผ่านระบบ BOT Data Acquisition"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม สนช. 14/2561<br/>• แบบรายงานตามประเภทธุรกิจเดิม<br/>• ข้อมูลภาพรวมเป็นหลัก<br/>• ไม่สะท้อนบริการรูปแบบใหม่"]:::oldLawClass
+        NewRule["🚀 หลักการใหม่<br/>• risk / transaction / product / company<br/>• มิติร้านค้า พิกัด เครือข่าย<br/>• ต้องผ่าน Data Quality ของ ธปท."]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 e-Money / e-Wallet / Payment Gateway<br/>ทำ data pipeline 27 Data Entity<br/>ส่งย้อนหลังตั้งแต่ ม.ค. 70"]:::techSide
+        EndUser["👤 ผู้ใช้บริการชำระเงิน<br/>ได้การกำกับฐานะและความเสี่ยง<br/>ที่แม่นยำขึ้น"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ข้อมูลไม่ผ่านตรวจคุณภาพ = ยังไม่ถือว่าส่งรายงาน<br/>ฝ่าฝืน: มาตรการตาม พ.ร.บ.ระบบการชำระเงิน 2560 | แหล่งอ้างอิง: law.go.th 9138"]:::penaltyClass
+    end
+    TitleNode -->|"ธปท. เปิดรับฟัง 22 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"ยกเลิก สนช. 14/2561"| OldRule
+    CoreEssence -->|"กำหนดมาตรฐานข้อมูลใหม่"| NewRule
+    NewRule -->|"1. ส่งข้อมูลตามรูปแบบและกำหนดเวลา"| TechCompany
+    NewRule -->|"2. ได้ระบบการชำระเงินที่มั่นคง"| EndUser
+    TechCompany -->|"3. ให้บริการโดยมีข้อมูลความเสี่ยงชัดเจน"| EndUser
+    EndUser -->|"4. ใช้บริการซึ่งเป็นต้นทางข้อมูลธุรกรรม"| TechCompany
+    TechCompany -.->|"หากส่งล่าช้า/ข้อมูลไม่ถูกต้อง"| PenaltyNode
+    OldRule -.->|"แบบรายงานเดิมสิ้นผล"| PenaltyNode

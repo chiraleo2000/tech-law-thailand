@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:18px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:15px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:15px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:15px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:15px;
+    CenterLaw["📜 (ร่าง) ประกาศ คธอ.<br/>แพลตฟอร์มสื่อสังคมออนไลน์<br/>ลักษณะเฉพาะ ม.18(3)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        Law1["พ.ร.บ.คอมพิวเตอร์ฯ<br/>พ.ศ. 2550 (แก้ไข 2560)"]:::otherLaws
+        Law2["พ.ร.ก.ปราบปรามอาชญากรรม<br/>ทางเทคโนโลยี พ.ศ. 2566"]:::otherLaws
+        Law3["PDPA พ.ศ. 2562<br/>(ม.24(6), ม.37)"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        Tech1["แพลตฟอร์มสื่อสังคมออนไลน์ที่ถูกประกาศรายชื่อ"]:::techSide
+        Tech2["ทีม Trust & Safety / Security ของแพลตฟอร์ม"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Cit1["ผู้ใช้งานทั่วไป"]:::citizenSide
+        Cit2["ผู้เสียหายจากอาชญากรรมทางเทคโนโลยี"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["สำนักงานตำรวจแห่งชาติ / สป.ดศ. / สพธอ.<br/>(หน่วยงานที่รับผิดชอบ) + คธอ."]:::regulatorSide
+    end
+    CenterLaw -->|"1. คำสั่งระงับ/ลบข้อมูลและพยานหลักฐาน"| Law1
+    CenterLaw -->|"2. ระงับบัญชีและส่งข้อมูลผู้กระทำผิด"| Law2
+    CenterLaw -->|"3. ฐานหน้าที่ตามกฎหมาย + ความมั่นคงปลอดภัย"| Law3
+    CenterLaw ==>|"4. ช่องทาง 24/7 + รายงานรายคำสั่ง"| Tech1
+    CenterLaw ==>|"5. กันหลบเลี่ยง + เก็บรักษาพยานหลักฐาน"| Tech2
+    Tech1 -->|"6. เนื้อหาผิดกฎหมายถูกระงับตามคำสั่ง"| Cit1
+    Cit1 -->|"8. รายงานเนื้อหาหลอกลวง"| Tech1
+    Tech1 -->|"7. พยานหลักฐานถูกเก็บรักษาเพื่อดำเนินคดี"| Cit2
+    Cit2 -->|"9. แจ้งความเพื่อให้มีคำสั่ง"| Tech1
+    Tech1 -.->|"10. รายงานสถานะ 24 ชม. และผลทุก 2 เดือน"| Regulator
+    Regulator -.->|"11. ออก/ติดตามคำสั่ง และกำกับตาม พ.ร.ฎ. DPS"| Tech1
+    Cit2 -.->|"12. ร้องทุกข์ให้ออกคำสั่ง"| Regulator

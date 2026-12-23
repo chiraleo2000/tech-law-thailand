@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:18px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:15px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:15px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:15px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:15px;
+    CenterLaw["📜 (ร่าง) Travel Rule<br/>สำหรับ ICO portal<br/>(อนรด. 90/2569)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        Law1["พ.ร.ก.การประกอบธุรกิจสินทรัพย์ดิจิทัล<br/>พ.ศ. 2561"]:::otherLaws
+        Law2["กฎหมาย ปปง. / ต่อต้านการสนับสนุน<br/>ทางการเงินแก่การก่อการร้าย"]:::otherLaws
+        Law3["PDPA พ.ศ. 2562<br/>(ม.28–29 โอนข้อมูลต่างประเทศ)"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        Tech1["ICO portal (ผู้ส่ง/ผู้รับคำสั่งโอน)"]:::techSide
+        Tech2["VASP ปลายทาง / ผู้ให้บริการ Analytics"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Cit1["ผู้ลงทุนจองซื้อโทเคน"]:::citizenSide
+        Cit2["ผู้ออกโทเคนดิจิทัล"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["ก.ล.ต. / สมาคม TDO<br/>(ประเมินโดย APG ปี 2571)"]:::regulatorSide
+    end
+    CenterLaw -->|"1. ฐานอำนาจกำกับ ICO portal"| Law1
+    CenterLaw -->|"2. ตรวจรายชื่อที่ถูกกำหนด (Sanctions List)"| Law2
+    CenterLaw -->|"3. ส่งข้อมูลผู้โอนไป VASP ต่างประเทศ"| Law3
+    CenterLaw ==>|"4. นโยบาย + ส่งข้อมูลก่อน/พร้อมคำสั่งโอน"| Tech1
+    CenterLaw ==>|"5. ตรวจคุณสมบัติ VASP และประเภทกระเป๋า"| Tech2
+    Tech1 -->|"6. คืนเงินจอง/ผลตอบแทนพร้อมข้อมูลครบ"| Cit1
+    Cit1 -->|"8. ยืนยันความเป็นเจ้าของ Self-hosted Wallet"| Tech1
+    Tech1 -->|"7. ยกเว้นเมื่อมีกลไก KYC/ทะเบียนผู้ถือ"| Cit2
+    Cit2 -->|"9. ให้ข้อมูลคู่ธุรกรรม"| Tech1
+    Tech1 -.->|"10. เก็บข้อมูล 5 ปี พร้อมให้ตรวจทันที"| Regulator
+    Regulator -.->|"11. ตรวจสอบและใช้มาตรการทางปกครอง"| Tech1
+    Cit2 -.->|"12. ร้องเรียนการโอนผิดพลาด"| Regulator

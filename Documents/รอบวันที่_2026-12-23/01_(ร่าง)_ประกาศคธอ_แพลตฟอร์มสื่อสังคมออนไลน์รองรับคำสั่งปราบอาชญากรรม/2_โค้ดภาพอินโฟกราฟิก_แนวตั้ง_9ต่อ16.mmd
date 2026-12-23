@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 (ร่าง) ประกาศ คธอ. ตาม ม.18(3) พ.ร.ฎ. DPS<br/>หน้าที่แพลตฟอร์มสื่อสังคมออนไลน์ลักษณะเฉพาะ<br/>รับฟัง 23 ธ.ค. 69 – 8 ม.ค. 70"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["แพลตฟอร์มโซเชียลที่ถูกประกาศรายชื่อ ต้องมีระบบ<br/>รับ-ปฏิบัติ-รายงานคำสั่งศาล/เจ้าหน้าที่ 24 ชม.<br/>และเก็บรักษาพยานหลักฐานอาชญากรรมทางเทคโนโลยี"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ ปัจจุบัน<br/>• ติดต่อแพลตฟอร์มไม่ทันกรณีเร่งด่วน<br/>• ปฏิบัติตามคำสั่งล่าช้า/ไม่ครบ ไม่รู้สถานะ<br/>• พยานหลักฐานสูญหายหลังลบ"]:::oldLawClass
+        NewRule["🚀 ตามร่าง<br/>• ช่องทาง + ผู้รับผิดชอบ 24/7<br/>• รายงานสถานะ 24 ชม. / ความคืบหน้า 7 วัน<br/>• เก็บพยานหลักฐาน + รายงานทุก 2 เดือน"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 แพลตฟอร์มสื่อสังคมออนไลน์ลักษณะเฉพาะ<br/>ระบบติดตามคำสั่ง + กันหลบเลี่ยง<br/>Evidence Preservation"]:::techSide
+        EndUser["👤 ประชาชน / ผู้เสียหายจากมิจฉาชีพ<br/>เนื้อหาหลอกลวงถูกระงับเร็วขึ้น<br/>พยานหลักฐานไม่สูญหาย"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ห้ามอ้างเหตุขัดข้องเพื่อยืดเวลา; ไม่ปฏิบัติ = มาตรการทางปกครองตาม พ.ร.ฎ. DPS<br/>แหล่งอ้างอิง: law.go.th แบบรับฟัง 9145 (สพธอ.)"]:::penaltyClass
+    end
+    TitleNode -->|"สพธอ. เปิดรับฟัง 23 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"แก้ปัญหาการบังคับคำสั่งที่ไม่เกิดผล"| OldRule
+    CoreEssence -->|"กำหนดหน้าที่เชิงระบบตามมาตรา 21"| NewRule
+    NewRule -->|"1. ทำระบบรับและรายงานคำสั่ง 24 ชม."| TechCompany
+    NewRule -->|"2. ได้รับการคุ้มครองจากอาชญากรรมออนไลน์"| EndUser
+    TechCompany -->|"3. ระงับเนื้อหาและบัญชีตามคำสั่ง"| EndUser
+    EndUser -->|"4. แจ้งเบาะแสผ่านหน่วยงานรัฐ"| TechCompany
+    TechCompany -.->|"หากปฏิเสธ ละเลย หรือประวิงเวลา"| PenaltyNode
+    OldRule -.->|"ช่องว่างเดิมทำให้ความเสียหายต่อเนื่อง"| PenaltyNode

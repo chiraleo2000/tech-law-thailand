@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:18px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:15px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:15px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:15px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:15px;
+    CenterLaw["📜 (ร่าง) หลักการ ธปท.<br/>การรายงานข้อมูลด้านการชำระเงิน<br/>(Payment Data V1.0)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        Law1["พ.ร.บ.ระบบการชำระเงิน<br/>พ.ศ. 2560"]:::otherLaws
+        Law2["PDPA พ.ศ. 2562<br/>(ม.24(6) หน้าที่ตามกฎหมาย)"]:::otherLaws
+        Law3["ประกาศ ธปท. Merchant Fraud Management<br/>+ ระเบียบรับส่งข้อมูลอิเล็กทรอนิกส์"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        Tech1["ผู้ให้บริการ e-Money / e-Wallet / Payment Gateway"]:::techSide
+        Tech2["ผู้ให้บริการระบบโอนเงินรายย่อย / ระบบชำระดุล"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Cit1["ผู้ใช้บริการชำระเงิน"]:::citizenSide
+        Cit2["ร้านค้าผู้รับชำระเงิน"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["ธนาคารแห่งประเทศไทย<br/>(BOT Data Acquisition System)"]:::regulatorSide
+    end
+    CenterLaw -->|"1. ฐานการกำกับผู้ประกอบธุรกิจ"| Law1
+    CenterLaw -->|"2. ข้อมูลร้านค้า/พิกัดที่เป็นข้อมูลส่วนบุคคล"| Law2
+    CenterLaw -->|"3. นิยามร้านค้าและช่องทางนำส่ง"| Law3
+    CenterLaw ==>|"4. ส่ง 27 Data Entity ตามคู่มือ"| Tech1
+    CenterLaw ==>|"5. ส่งข้อมูลธุรกรรมและสภาพคล่อง"| Tech2
+    Tech1 -->|"6. ได้บริการจากผู้ให้บริการที่ฐานะมั่นคง"| Cit1
+    Cit1 -->|"8. เป็นต้นทางข้อมูลธุรกรรม"| Tech1
+    Tech1 -->|"7. ข้อมูลใช้กำกับความเสี่ยงร้านค้า"| Cit2
+    Cit2 -->|"9. ให้ข้อมูลร้านค้าแก่ผู้ให้บริการ"| Tech1
+    Tech1 -.->|"10. ส่ง CSV/Excel ตามรอบเวลา"| Regulator
+    Regulator -.->|"11. ตรวจคุณภาพข้อมูลและกำกับตามความเสี่ยง"| Tech1
+    Cit2 -.->|"12. ร้องเรียนผู้ให้บริการ"| Regulator
