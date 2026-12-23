@@ -9,6 +9,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: pages
@@ -20,21 +21,129 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+
       - name: Verify referenced files
         run: python check_pages_refs.py
+
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        id: pages
+        uses: actions/configure-pages@v6
+
+      # Publish only the public site. Documents/ is the source library and is
+      # not linked by the site; uploading it made the Pages artifact ~700 MB.
+      - name: Stage public Pages tree
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          for item in index.html assets data js .nojekyll; do
+            if [ -e "$item" ]; then
+              cp -a "$item" "_site/"
+            fi
+          done
+          du -sh _site
+          find _site -type f | wc -l
+
+      # A re-run of this workflow run keeps artifacts from earlier attempts.
+      # Drop them so this attempt is the only Pages artifact in the run.
+      - name: Remove leftover Pages artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r id; do
+            [ -z "$id" ] && continue
+            echo "Removing leftover Pages artifact ${id} from an earlier attempt"
+            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${id}"
+          done < <(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.name == "github-pages" or (.name | startswith("github-pages-"))) | .id')
+
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        id: upload
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: "."
+          name: github-pages-${{ github.run_attempt }}
+          path: _site
+          include-hidden-files: true
+
+      # Deploy the exact artifact uploaded above. deploy-pages looks artifacts
+      # up by name and fails when a re-run left a second github-pages artifact.
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGE_URL: ${{ steps.pages.outputs.base_url }}
+          UPLOAD_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${UPLOAD_ARTIFACT_ID:-}" ] || [ "${UPLOAD_ARTIFACT_ID}" = "null" ]; then
+            echo "ERROR: upload step did not return artifact_id" >&2
+            exit 1
+          fi
+          ARTIFACT_ID="${UPLOAD_ARTIFACT_ID}"
+          echo "Using Pages artifact_id=${ARTIFACT_ID}"
+
+          OIDC_AUDIENCE="https://github.com/${GITHUB_REPOSITORY_OWNER}"
+          OIDC_TOKEN="$(curl -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=$(jq -nr --arg a "$OIDC_AUDIENCE" '$a|@uri')" | jq -r .value)"
+          if [ -z "${OIDC_TOKEN}" ] || [ "${OIDC_TOKEN}" = "null" ]; then
+            echo "ERROR: failed to obtain OIDC token" >&2
+            exit 1
+          fi
+
+          created=0
+          for i in $(seq 1 12); do
+            if jq -n \
+              --argjson artifact_id "${ARTIFACT_ID}" \
+              --arg pages_build_version "${GITHUB_SHA}" \
+              --arg oidc_token "${OIDC_TOKEN}" \
+              '{artifact_id:$artifact_id, pages_build_version:$pages_build_version, oidc_token:$oidc_token}' \
+              | gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/deployments" --input - >/tmp/pages-deploy.json 2>/tmp/pages-deploy.err; then
+              created=1
+              break
+            fi
+            echo "Creating Pages deployment failed (attempt ${i}/12):" >&2
+            cat /tmp/pages-deploy.err >&2 || true
+            sleep 5
+          done
+          if [ "$created" -ne 1 ]; then
+            echo "ERROR: could not create Pages deployment" >&2
+            exit 1
+          fi
+          cat /tmp/pages-deploy.json
+          echo
+          BUILD_ID="$(jq -r '.id // empty' /tmp/pages-deploy.json)"
+          if [ -z "${BUILD_ID}" ]; then BUILD_ID="${GITHUB_SHA}"; fi
+          DEPLOY_URL="$(jq -r '.page_url // empty' /tmp/pages-deploy.json)"
+          if [ -n "${DEPLOY_URL}" ]; then PAGE_URL="${DEPLOY_URL}"; fi
+          echo "page_url=${PAGE_URL}" >> "$GITHUB_OUTPUT"
+
+          DEADLINE=$((SECONDS + 2700))
+          while [ "$SECONDS" -lt "$DEADLINE" ]; do
+            STATUS="$(gh api "repos/${GITHUB_REPOSITORY}/pages/deployments/${BUILD_ID}" --jq .status || true)"
+            echo "status=${STATUS}"
+            case "${STATUS}" in
+              succeed)
+                echo "Pages deployment succeeded"
+                exit 0
+                ;;
+              deployment_failed|deployment_content_failed|deployment_lost|deployment_cancelled)
+                echo "Pages deployment ended with status=${STATUS}" >&2
+                exit 1
+                ;;
+            esac
+            sleep 15
+          done
+
+          echo "ERROR: Pages deployment did not finish within 45 minutes" >&2
+          exit 1
