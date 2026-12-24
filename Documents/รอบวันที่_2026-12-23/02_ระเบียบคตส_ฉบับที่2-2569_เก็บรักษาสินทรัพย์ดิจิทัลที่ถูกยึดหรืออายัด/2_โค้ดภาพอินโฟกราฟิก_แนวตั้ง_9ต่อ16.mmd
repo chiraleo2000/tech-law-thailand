@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 ระเบียบ คตส. ว่าด้วยการเก็บรักษาทรัพย์สิน<br/>ที่ถูกยึดหรืออายัด (ฉบับที่ 2) พ.ศ. 2569<br/>ราชกิจจาฯ 23 ธ.ค. 69 · บังคับใช้ 24 ธ.ค. 69"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["สินทรัพย์ดิจิทัลที่ ป.ป.ส. ยึดในคดียาเสพติด<br/>ต้องโอนเข้าบัญชีของรัฐที่ผู้ประกอบธุรกิจในไทย<br/>หรือเก็บใน Cold Wallet แยกกุญแจเข้ารหัส"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ ระเบียบเดิม พ.ศ. 2565<br/>• รองรับเงินสด อัญมณี อสังหาริมทรัพย์<br/>• กุญแจ/รหัสห้องเก็บทรัพย์แบบกายภาพ<br/>• ไม่มีวิธีเก็บสินทรัพย์ดิจิทัล"]:::oldLawClass
+        NewRule["🚀 ฉบับที่ 2 พ.ศ. 2569<br/>• นิยาม “สินทรัพย์ดิจิทัล”<br/>• ลำดับ: บัญชีในไทย → Cold Wallet → เลขาฯ สั่ง<br/>• แยกเก็บกุญแจ · หักค่าธรรมเนียมจากสินทรัพย์"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ผู้ประกอบธุรกิจสินทรัพย์ดิจิทัล<br/>รับฝากบัญชีของสำนักงาน ป.ป.ส.<br/>รองรับการโอนจากต่างประเทศ/กระเป๋าส่วนตัว"]:::techSide
+        EndUser["👤 ผู้ถูกยึด / ผู้อ้างสิทธิ<br/>มูลค่าบันทึก ณ วันยึด<br/>ค่าธรรมเนียมโอนหักจากสินทรัพย์"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ไม่มีโทษใหม่ (ระเบียบภายในรัฐ) · ข้อขัดข้องให้เลขาธิการ ป.ป.ส. สั่งวิธีอื่น (ข้อ 22)<br/>แหล่งอ้างอิง: ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 301 ง หน้า 5–6"]:::penaltyClass
+    end
+    TitleNode -->|"ประกาศราชกิจจาฯ 23 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"แก้ไขเพิ่มเติมฉบับปี 2565"| OldRule
+    CoreEssence -->|"เพิ่มข้อ 3, 7, 17/1–17/3 และ 22"| NewRule
+    NewRule -->|"1. เปิดบัญชีรับโอนสินทรัพย์ที่ถูกยึด"| TechCompany
+    NewRule -->|"2. คุ้มครองมูลค่าและความปลอดภัยของทรัพย์"| EndUser
+    TechCompany -->|"3. เก็บรักษาแยกบัญชี ตรวจสอบได้"| EndUser
+    EndUser -->|"4. ขอคืนทรัพย์ตามประมวลกฎหมายยาเสพติด"| TechCompany
+    TechCompany -.->|"หากโอนไม่ได้/ไม่รองรับเหรียญ"| PenaltyNode
+    OldRule -.->|"ไม่มีวิธีรองรับกุญแจเข้ารหัส"| PenaltyNode

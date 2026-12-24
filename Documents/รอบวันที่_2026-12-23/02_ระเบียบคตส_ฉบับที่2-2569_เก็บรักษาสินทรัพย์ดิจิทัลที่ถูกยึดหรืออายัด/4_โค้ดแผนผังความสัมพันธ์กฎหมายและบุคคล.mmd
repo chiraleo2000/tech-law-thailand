@@ -1,0 +1,42 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:20px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:17px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:17px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:17px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:17px;
+    CenterLaw["📜 ระเบียบ คตส. (ฉบับที่ 2) พ.ศ. 2569<br/>เก็บรักษาสินทรัพย์ดิจิทัลที่ถูกยึด/อายัด<br/>(ศูนย์กลางการบังคับใช้)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        DAAct["พ.ร.ก.การประกอบธุรกิจสินทรัพย์ดิจิทัล<br/>พ.ศ. 2561"]:::otherLaws
+        Narc["ประมวลกฎหมายยาเสพติด<br/>ม.64(5) ม.74 ม.75 ม.83"]:::otherLaws
+        PDPA["พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+        AML["กฎหมายฟอกเงิน + เกณฑ์ Travel Rule ก.ล.ต.<br/>(มีผล 27 ก.พ. 2570)"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ผู้ประกอบธุรกิจและระบบเก็บรักษา"]
+        ThaiExch["ผู้ประกอบธุรกิจสินทรัพย์ดิจิทัลในไทย<br/>(ศูนย์ซื้อขาย/ผู้รับฝาก)"]:::techSide
+        ForeignExch["ผู้ประกอบธุรกิจสินทรัพย์ดิจิทัล<br/>นอกราชอาณาจักร"]:::techSide
+        ColdWallet["กระเป๋าสินทรัพย์ดิจิทัลของสำนักงาน ป.ป.ส.<br/>Cold Wallet + ผู้เก็บกุญแจที่แต่งตั้ง"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 เจ้าของทรัพย์และประชาชน"]
+        Owner["ผู้ถูกยึดหรืออายัด / เจ้าของที่อ้างสิทธิ"]:::citizenSide
+        Public["ประชาชน / สังคม<br/>(ตัดวงจรเงินยาเสพติด)"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานบังคับใช้และกำกับ"]
+        ONCB["เลขาธิการ ป.ป.ส. / เจ้าพนักงาน ป.ป.ส.<br/>ผู้มีหน้าที่เก็บรักษาทรัพย์สิน"]:::regulatorSide
+        SEC["สำนักงาน ก.ล.ต.<br/>(กำกับผู้ประกอบธุรกิจ)"]:::regulatorSide
+    end
+    CenterLaw -->|"1. ใช้นิยามและผู้ประกอบธุรกิจที่ได้รับอนุญาต"| DAAct
+    CenterLaw -->|"2. ออกโดยอาศัยอำนาจ ม.64(5) และ ม.75"| Narc
+    CenterLaw -->|"3. การส่งข้อมูลบัญชีเป็นหน้าที่ตามกฎหมาย"| PDPA
+    CenterLaw -->|"4. การโอนเข้าไทยต้องผ่านเกณฑ์ AML/Travel Rule"| AML
+    CenterLaw ==>|"5. เปิดบัญชีรับโอนของสำนักงาน ป.ป.ส. (ข้อ 17/1(1), 17/2(1))"| ThaiExch
+    CenterLaw ==>|"6. สั่งโอนออกจากต่างประเทศ (ข้อ 17/1)"| ForeignExch
+    CenterLaw ==>|"7. เก็บใน Cold Wallet แยกกุญแจ (ข้อ 7 วรรคสาม)"| ColdWallet
+    ForeignExch -->|"8. โอนเข้าบัญชีในไทยที่ได้รับอนุญาต"| ThaiExch
+    ForeignExch -->|"9. เหรียญที่ในไทยไม่รองรับ โอนเข้า Cold Wallet"| ColdWallet
+    Owner -->|"10. ยื่นพิสูจน์/ขอคืนทรัพย์สิน"| ONCB
+    ONCB -->|"11. ยึด/โอนโดยมิชักช้า บันทึกมูลค่า ณ วันยึด"| Owner
+    ThaiExch -.->|"12. รายงานยอดและธุรกรรมของบัญชีรัฐ"| ONCB
+    ONCB -.->|"13. แต่งตั้งผู้เก็บกุญแจ/สั่งวิธีอื่นเมื่อขัดข้อง (ข้อ 22)"| ColdWallet
+    SEC -.->|"14. กำกับมาตรฐานการเก็บรักษาทรัพย์สินลูกค้า"| ThaiExch
+    ONCB -->|"15. ริบทรัพย์เข้ากองทุนตัดวงจรยาเสพติด"| Public
