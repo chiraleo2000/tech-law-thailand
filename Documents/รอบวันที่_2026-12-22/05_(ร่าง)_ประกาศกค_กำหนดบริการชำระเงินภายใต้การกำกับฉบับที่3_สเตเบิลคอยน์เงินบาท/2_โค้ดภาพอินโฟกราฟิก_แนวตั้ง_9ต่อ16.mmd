@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 (ร่าง) ประกาศ กค. บริการชำระเงินภายใต้การกำกับ (ฉบับที่ 3)<br/>เพิ่มบริการสเตเบิลคอยน์เงินบาท<br/>รับฟัง 22 ธ.ค. 69 – 20 ม.ค. 70"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ประตูแรกของ THB Stablecoin:<br/>ทำให้การออกเหรียญและกระเป๋าเหรียญ<br/>เป็นบริการที่ต้องขอใบอนุญาต"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม (ประกาศ กค. 2561 + ฉบับที่ 2/2569)<br/>• ไม่มีนิยามสเตเบิลคอยน์<br/>• บริการภายใต้กำกับ 2.1–2.5<br/>• โอนเหรียญอาจตีความเป็นโอนเงิน"]:::oldLawClass
+        NewRule["🚀 ตามร่างใหม่<br/>• นิยาม THB Stablecoin บน DLT<br/>• เพิ่ม 2.6 ออกเหรียญ / 2.7 กระเป๋าเหรียญ<br/>• โอน-รับชำระด้วยเหรียญอยู่ในใบอนุญาตกระเป๋า"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ฟินเทค / ธนาคาร / บริษัทบล็อกเชน<br/>ต้องได้ใบอนุญาตก่อนออกเหรียญหรือเปิดกระเป๋า"]:::techSide
+        EndUser["👤 ประชาชน / ร้านค้า<br/>ใช้เหรียญบาทจากผู้ได้รับอนุญาตเท่านั้น"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ให้บริการโดยไม่ได้รับอนุญาต = ผิด พ.ร.บ.ระบบการชำระเงิน 2560<br/>แหล่งอ้างอิง: ธปท. public hearing (THBS-designation)"]:::penaltyClass
+    end
+    TitleNode -->|"รมว.คลังออกประกาศตามคำแนะนำ ธปท."| CoreEssence
+    CoreEssence -->|"แก้ไขบัญชีบริการเดิม"| OldRule
+    CoreEssence -->|"เพิ่มบริการใหม่ 2 ประเภท"| NewRule
+    NewRule -->|"1. ต้องขอใบอนุญาตจากรัฐมนตรี"| TechCompany
+    NewRule -->|"2. ได้ความคุ้มครองตาม พ.ร.บ.ระบบการชำระเงิน"| EndUser
+    TechCompany -->|"3. ให้บริการโอนและรับชำระด้วยเหรียญ"| EndUser
+    EndUser -->|"4. ร้องเรียนเมื่อบริการขัดข้อง"| TechCompany
+    TechCompany -.->|"หากให้บริการโดยไม่ได้รับอนุญาต"| PenaltyNode
+    OldRule -.->|"ช่องว่างการตีความเดิมถูกปิด"| PenaltyNode

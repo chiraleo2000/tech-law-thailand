@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 (ร่าง) ประกาศ ธปท.<br/>การขออนุญาตธุรกิจออกเหรียญ และกระเป๋าเหรียญสเตเบิลคอยน์เงินบาท<br/>รับฟัง 22 ธ.ค. 69 – 20 ม.ค. 70"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ทุน 100 ล้าน (ผู้ออก) / 50 ล้าน (กระเป๋า)<br/>CIO/CTO สาย DLT เต็มเวลาในไทย<br/>ยื่นรอบแรกภายใน 4 เดือน"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม<br/>• แบบคำขอมีเฉพาะบริการชำระเงิน 5 ประเภท<br/>• ไม่มีเกณฑ์คัดผู้ออกสเตเบิลคอยน์<br/>• ไม่มีการคุมจำนวนผู้ออก"]:::oldLawClass
+        NewRule["🚀 ตามร่างใหม่<br/>• เพิ่มประเภท 6 และ 7 ในแบบคำขอ<br/>• ประเมินไซเบอร์ DLT + audit Smart Contract<br/>• ธปท. คุมจำนวนผู้ออกกันตลาดกระจัดกระจาย"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ผู้ขอใบอนุญาต<br/>แผน 5 ปี/3 ปี + BCP + Exit Plan<br/>เชื่อมต่อแบบเปิดกว้าง"]:::techSide
+        EndUser["👤 ผู้ใช้ / ระบบชำระเงิน<br/>ได้ผู้ให้บริการที่ผ่านการคัดกรอง<br/>มีประโยชน์เพิ่มที่พิสูจน์ได้"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ข้อมูลเท็จ/ฝ่าเงื่อนไข: สั่งแก้ไข ระงับ หรือเสนอเพิกถอนใบอนุญาต<br/>แหล่งอ้างอิง: ธปท. public hearing (THBS-licensing)"]:::penaltyClass
+    end
+    TitleNode -->|"ธปท. เปิดรับฟังร่าง 22 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"ขยายแบบคำขอเดิม"| OldRule
+    CoreEssence -->|"กำหนดเกณฑ์คัดเลือกใหม่"| NewRule
+    NewRule -->|"1. ยื่นคำขอพร้อมเอกสาร IT/DLT"| TechCompany
+    NewRule -->|"2. ได้บริการจากผู้ผ่านการคัดกรอง"| EndUser
+    TechCompany -->|"3. ให้บริการตามแผนที่เสนอ"| EndUser
+    EndUser -->|"4. ใช้บริการและร้องเรียน"| TechCompany
+    TechCompany -.->|"หากข้อมูลคำขอไม่ตรงความจริง"| PenaltyNode
+    OldRule -.->|"ไม่มีเกณฑ์คัดเลือกเฉพาะเดิม"| PenaltyNode

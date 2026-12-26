@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:20px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:17px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:17px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:17px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:17px;
+    CenterLaw["📜 ประกาศ ธปท. ที่ 67/2569<br/>BNPL ผ่านแพลตฟอร์มดิจิทัล<br/>ที่มีนัยสำคัญ"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        LawA["ประกาศ กค. BNPL (22 ธ.ค. 69)<br/>+ ปว.58 / พ.ร.บ.ธุรกิจสถาบันการเงิน"]:::otherLaws
+        LawB["พ.ร.ฎ.แพลตฟอร์มดิจิทัล<br/>(DPS) พ.ศ. 2565"]:::otherLaws
+        LawC["PDPA 2562 /<br/>พ.ร.บ.ข้อมูลเครดิต"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["ผู้ให้บริการสินเชื่อ BNPL (bank / non-bank)"]:::techSide
+        TechInfra["แพลตฟอร์มตลาดสินค้า (พันธมิตรทางธุรกิจ)"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งาน"]
+        User["ผู้บริโภคอายุ 20 ปีขึ้นไป"]:::citizenSide
+        Victim["ลูกหนี้ที่ผิดนัด / มีปัญหาหนี้"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["ธปท. (กำกับและรับรายงาน)"]:::regulatorSide
+    end
+    CenterLaw -->|"1. ฐานใบอนุญาตและเพดานค่าใช้จ่าย"| LawA
+    CenterLaw -->|"2. เกณฑ์นับแพลตฟอร์มที่มีนัยสำคัญ"| LawB
+    CenterLaw -->|"3. ใช้ Alternative Data อย่างชอบด้วยกฎหมาย"| LawC
+    CenterLaw ==>|"4. วงเงิน/ค่าธรรมเนียม/โมเดลประเมิน"| TechDev
+    CenterLaw ==>|"5. checkout UX, ห้าม default, คำเตือน"| TechInfra
+    TechDev -->|"6. เปิดเผยข้อมูลครบก่อนยืนยัน"| User
+    TechDev -->|"7. ปรับโครงสร้างหนี้ ห้ามตัดสิทธิเกินจำเป็น"| Victim
+    User -->|"8. เลือกยืนยัน/ยกเลิกสินเชื่อ"| TechDev
+    Victim -->|"9. ขอความช่วยเหลือและร้องเรียน"| TechDev
+    TechDev -.->|"10. แจ้งความประสงค์ 60 วัน + รายงาน"| Regulator
+    Regulator -.->|"11. ตรวจสอบ ผ่อนผัน สั่งการ"| TechDev
+    Victim -.->|"12. ร้องเรียนการทวงถามไม่เป็นธรรม"| Regulator

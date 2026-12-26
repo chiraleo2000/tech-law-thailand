@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 ประกาศ ธปท. ที่ 67/2569<br/>สินเชื่อซื้อก่อน จ่ายทีหลัง (BNPL) บนแพลตฟอร์มดิจิทัล<br/>ราชกิจจาฯ 25 ธ.ค. 69 | มีผล 1 ม.ค. 70 (เกณฑ์หลัก ~1 พ.ค. 70)"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["วงเงิน 20,000 / 50,000 บาท ผ่อน 6 / 12 เดือน<br/>ค่าใช้จ่ายรวมไม่เกิน 20% ต่อปี<br/>คุม UX หน้าจอชำระเงินไม่ให้ชักจูงก่อหนี้"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม<br/>• BNPL หลายรายอยู่นอกการกำกับ<br/>• ไม่มีวงเงินเฉพาะ BNPL<br/>• หน้าจอ checkout ไม่มีกติกา"]:::oldLawClass
+        NewRule["🚀 ฉบับใหม่<br/>• อายุ ≥ 20 ปี วงเงินรวมทั้งกลุ่ม<br/>• ห้าม default BNPL / นับถอยหลัง<br/>• Alternative Data ต้องมี model governance"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 แพลตฟอร์มอีคอมเมิร์ซ / ผู้ให้ BNPL<br/>แก้ checkout, ระบบวงเงิน,<br/>ระบบคิดค่าธรรมเนียม, แจ้ง ธปท. ใน 60 วัน"]:::techSide
+        EndUser["👤 ผู้ซื้อออนไลน์<br/>เห็นภาระหนี้ก่อนยืนยัน<br/>ปิดก่อนกำหนดไม่เสียค่าปรับ"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ฝ่าฝืน: มาตรการตาม พ.ร.บ.ธุรกิจสถาบันการเงิน / ปว.58 (สั่งการ ระงับ เพิกถอน)<br/>แหล่งอ้างอิง: ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 303 ง"]:::penaltyClass
+    end
+    TitleNode -->|"ลงราชกิจจาฯ 25 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"ยกระดับจากเกณฑ์สินเชื่อดิจิทัลเดิม"| OldRule
+    CoreEssence -->|"บังคับเกณฑ์ BNPL เฉพาะ"| NewRule
+    NewRule -->|"1. วางระบบวงเงิน ค่าธรรมเนียม และหน้าจอ"| TechCompany
+    NewRule -->|"2. ได้รับความคุ้มครองและข้อมูลครบ"| EndUser
+    TechCompany -->|"3. ให้สินเชื่ออย่างรับผิดชอบ"| EndUser
+    EndUser -->|"4. ร้องเรียน (ตอบความคืบหน้าใน 7 วัน)"| TechCompany
+    TechCompany -.->|"หากเก็บเกิน 20% หรือหน้าจอชักจูง"| PenaltyNode
+    OldRule -.->|"เพดาน 28% ของประกาศคลังถูกบีบเหลือ 20%"| PenaltyNode

@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:20px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:17px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:17px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:17px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:17px;
+    CenterLaw["📜 (ร่าง) ประกาศ กค.<br/>บริการชำระเงินภายใต้การกำกับ ฉบับที่ 3<br/>(THB Stablecoin)"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        LawA["พ.ร.บ.ระบบการชำระเงิน<br/>พ.ศ. 2560 (มาตรา 16)"]:::otherLaws
+        LawB["พ.ร.ก.ธุรกิจสินทรัพย์ดิจิทัล<br/>พ.ศ. 2561 (ก.ล.ต.)"]:::otherLaws
+        LawC["PDPA พ.ศ. 2562 /<br/>กฎหมาย AML"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["ผู้ออกเหรียญสเตเบิลคอยน์เงินบาท"]:::techSide
+        TechInfra["ผู้ให้บริการกระเป๋าเหรียญ"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งาน"]
+        User["ผู้ถือเหรียญ / ผู้ใช้บริการ"]:::citizenSide
+        Victim["ร้านค้าที่รับชำระด้วยเหรียญ"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["ธปท. / รัฐมนตรีว่าการกระทรวงการคลัง"]:::regulatorSide
+    end
+    CenterLaw -->|"1. เพิ่มบริการภายใต้การกำกับตามมาตรา 16"| LawA
+    CenterLaw -->|"2. แยกเหรียญชำระเงินออกจากสินทรัพย์ดิจิทัล"| LawB
+    CenterLaw -->|"3. คุ้มครองข้อมูลและติดตามธุรกรรม"| LawC
+    CenterLaw ==>|"4. บังคับขอใบอนุญาตบริการออกเหรียญ"| TechDev
+    CenterLaw ==>|"5. บังคับขอใบอนุญาตบริการกระเป๋าเหรียญ"| TechInfra
+    TechDev -->|"6. ออกเหรียญอิงเงินบาท 1:1"| User
+    TechDev -->|"7. รับชำระเงินแทนด้วยเหรียญ"| Victim
+    User -->|"8. ใช้บริการผ่านผู้ได้รับอนุญาต"| TechDev
+    Victim -->|"9. ร้องเรียนปัญหาการชำระ"| TechDev
+    TechDev -.->|"10. ยื่นคำขออนุญาตและรายงาน"| Regulator
+    Regulator -.->|"11. ออกใบอนุญาต/ระงับ/เพิกถอน"| TechDev
+    Victim -.->|"12. แจ้งผู้ให้บริการที่ไม่ได้รับอนุญาต"| Regulator

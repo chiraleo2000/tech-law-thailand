@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:26px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:22px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:20px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:20px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:20px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:20px,font-weight:bold;
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 (ร่าง) ประกาศ ธปท.<br/>หลักเกณฑ์ธุรกิจบริการออกเหรียญสเตเบิลคอยน์เงินบาท<br/>รับฟัง 22 ธ.ค. 69 – 20 ม.ค. 70"]:::headerClass
+    end
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["1 เหรียญ = 1 บาท หนุนหลังเต็มจำนวน<br/>ไถ่ถอนใน 1 วันทำการ<br/>คุมความเสี่ยง DLT ไซเบอร์ และฟอกเงิน"]:::essenceClass
+    end
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม<br/>• ไม่มีเกณฑ์ผู้ออกสเตเบิลคอยน์<br/>• ใช้เกณฑ์ทั่วไปผู้ให้บริการชำระเงิน<br/>• ไม่มีมาตรฐาน Reserve/Redeem"]:::oldLawClass
+        NewRule["🚀 ตามร่างใหม่<br/>• Reserve ≥ ยอดคงค้าง ฝาก ≥ 2 ธนาคาร<br/>• เปิดเผยทุกวัน ตรวจภายนอกรายไตรมาส<br/>• freeze / seizure / burn + Stress Test"]:::newLawClass
+    end
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ผู้ออกเหรียญ (Issuer)<br/>Smart Contract ควบคุมได้ Maker-Checker<br/>BCP / Exit Plan / Incident Response"]:::techSide
+        EndUser["👤 ผู้ถือเหรียญ<br/>ไถ่ถอน 1:1 ใน 1 วันทำการ<br/>ไม่มีดอกเบี้ยจากการถือ"]:::userSide
+    end
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ฝ่าฝืน: ปรับ / สั่งการ / ระงับบริการ / เสนอเพิกถอนใบอนุญาต<br/>แหล่งอ้างอิง: ธปท. public hearing (THBS-issuer)"]:::penaltyClass
+    end
+    TitleNode -->|"ธปท. เปิดรับฟังร่าง 22 ธ.ค. 2569"| CoreEssence
+    CoreEssence -->|"เติมช่องว่างเกณฑ์เดิม"| OldRule
+    CoreEssence -->|"บังคับมาตรฐานผู้ออกเหรียญ"| NewRule
+    NewRule -->|"1. ดำรง Reserve และคุมระบบ DLT"| TechCompany
+    NewRule -->|"2. ได้สิทธิไถ่ถอนและข้อมูลโปร่งใส"| EndUser
+    TechCompany -->|"3. ออกและไถ่ถอนเหรียญ 1:1"| EndUser
+    EndUser -->|"4. ขอไถ่ถอนหรือร้องเรียน"| TechCompany
+    TechCompany -.->|"หาก Reserve ไม่พอหรือไม่ทำตามแผน"| PenaltyNode
+    OldRule -.->|"ไม่มีเกณฑ์เฉพาะให้ลงโทษ"| PenaltyNode

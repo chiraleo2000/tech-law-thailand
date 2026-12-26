@@ -1,0 +1,36 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:20px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:17px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:17px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:17px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:17px;
+    CenterLaw["📜 (ร่าง) ประกาศ ธปท.<br/>ธุรกิจบริการกระเป๋าเหรียญ<br/>สเตเบิลคอยน์เงินบาท"]:::centerLaw
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        LawA["พ.ร.บ.ระบบการชำระเงิน 2560<br/>+ ร่างประกาศ กค. ฉบับที่ 3"]:::otherLaws
+        LawB["กฎกระทรวง CDD (AML)<br/>Travel Rule"]:::otherLaws
+        LawC["พ.ร.ก.สินทรัพย์ดิจิทัล<br/>(ก.ล.ต.) / PDPA"]:::otherLaws
+    end
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["ผู้ให้บริการกระเป๋าเหรียญ (Wallet Provider)"]:::techSide
+        TechInfra["ผู้ออกเหรียญที่ได้รับอนุญาต"]:::techSide
+    end
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งาน"]
+        User["ผู้ใช้กระเป๋าเหรียญ"]:::citizenSide
+        Victim["ร้านค้า / เจ้าหนี้ที่รับชำระ"]:::citizenSide
+    end
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["ธปท. / ก.ล.ต. (เส้นแบ่งศูนย์ซื้อขาย)"]:::regulatorSide
+    end
+    CenterLaw -->|"1. ใบอนุญาตบริการกระเป๋าเหรียญ"| LawA
+    CenterLaw -->|"2. ส่งข้อมูลพร้อมคำสั่งโอน (Travel Rule)"| LawB
+    CenterLaw -->|"3. ห้ามบริการแก่ผู้ไม่อยู่ใต้ ก.ล.ต."| LawC
+    CenterLaw ==>|"4. custody แยก + name check + วงเงิน"| TechDev
+    CenterLaw ==>|"5. ใช้เฉพาะเหรียญจากผู้ออกที่ได้รับอนุญาต"| TechInfra
+    TechDev -->|"6. ออกหลักฐานธุรกรรมทุกครั้ง"| User
+    TechDev -->|"7. KYM และส่งข้อมูลกระทบยอด"| Victim
+    User -->|"8. ตรวจยอดและขอกู้คืนกระเป๋า"| TechDev
+    Victim -->|"9. รับชำระและกระทบยอด"| TechDev
+    TechDev -.->|"10. รายงานการเก็บรักษารายวัน"| Regulator
+    Regulator -.->|"11. ตรวจสอบ ระงับ เพิกถอน"| TechDev
+    Victim -.->|"12. ร้องเรียนกรณีโอนผิด/เสียหาย"| Regulator
