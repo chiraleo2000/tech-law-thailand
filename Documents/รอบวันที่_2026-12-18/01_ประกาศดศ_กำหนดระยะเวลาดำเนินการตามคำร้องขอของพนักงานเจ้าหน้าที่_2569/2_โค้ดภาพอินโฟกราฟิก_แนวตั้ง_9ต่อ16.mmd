@@ -1,0 +1,41 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["ประกาศ ดศ. กำหนดระยะเวลาดำเนินการตามคำร้องขอของพนักงานเจ้าหน้าที่ พ.ศ. 2569<br/>ลงราชกิจจาฯ: 18 ธ.ค. 2569 · มีผล: 17 ม.ค. 2570"]:::headerClass
+    end
+
+    subgraph CORE ["สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ออกตามมาตรา 18 วรรคสาม พ.ร.บ.คอมพิวเตอร์ฯ<br/>กำหนดเส้นตายส่งมอบข้อมูลจราจรและข้อมูลผู้ใช้บริการ"]:::essenceClass
+    end
+
+    subgraph COMPARISON ["เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["เดิม<br/>• ไม่ได้กำหนดกรอบเวลาตายตัวสำหรับคำร้องเร่งด่วน<br/>• กระบวนการประสานงานนอกเวลาทำการไม่ชัดเจน"]:::oldLawClass
+        NewRule["ใหม่<br/>• ปกติ: ISP 7-15 วัน / ผู้เก็บข้อมูลไม่เกิน 7 วัน<br/>• เร่งด่วน: ไม่เกิน 72 ชม. / เร่งด่วนอย่างยิ่ง: ไม่เกิน 8 ชม."]:::newLawClass
+    end
+
+    subgraph STAKEHOLDERS ["ผู้เกี่ยวข้องและหน้าที่ตามกฎหมาย"]
+        TechCompany["ISP / แพลตฟอร์ม / ผู้ให้บริการเก็บข้อมูล"]:::techSide
+        EndUser["ประชาชน / ผู้เสียหายภัยไซเบอร์"]:::userSide
+    end
+
+    subgraph FOOTER ["เงื่อนไขการขยายเวลาและแหล่งอ้างอิง"]
+        PenaltyNode["ส่งไม่ทันต้องแจ้งขอขยายล่วงหน้าอย่างน้อย 2 วัน<br/>อ้างอิง: ราชกิจจานุเบกษา เล่ม 143 ตอนพิเศษ 297 ง"]:::penaltyClass
+    end
+
+    TitleNode -->|ประกาศใช้เมื่อพ้น 30 วัน| CoreEssence
+    CoreEssence -->|ปิดช่องว่างกรอบเวลาเดิม| OldRule
+    CoreEssence -->|บังคับใช้เส้นตายใหม่| NewRule
+    NewRule -->|กำหนดหน้าที่ส่งมอบข้อมูล 24 ชม.| TechCompany
+    NewRule -->|เร่งช่วยชีวิตและสืบสวนภัยไซเบอร์| EndUser
+    TechCompany -->|ส่งข้อมูลตามคำร้องมาตรา 18| EndUser
+    EndUser -->|ได้รับความคุ้มครองรวดเร็วขึ้น| TechCompany
+    TechCompany -.->|หากดำเนินการไม่ทันกำหนด| PenaltyNode
+    OldRule -.->|แทนที่ด้วยการกำหนดเวลาชัดเจน| PenaltyNode

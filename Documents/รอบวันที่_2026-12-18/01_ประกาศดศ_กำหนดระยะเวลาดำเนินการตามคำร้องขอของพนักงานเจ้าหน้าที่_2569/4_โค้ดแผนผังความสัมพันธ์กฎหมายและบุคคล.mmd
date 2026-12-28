@@ -1,0 +1,39 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["ประกาศ ดศ. พ.ศ. 2569<br/>กำหนดระยะเวลาดำเนินการตามคำร้องขอ<br/>(มีผล 17 ม.ค. 2570)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        CompLaw["พ.ร.บ. คอมพิวเตอร์ฯ<br/>(มาตรา 18 วรรคหนึ่งและวรรคสาม)"]:::otherLaws
+        PDPA["พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+        CyberLaw["พ.ร.ก. ปราบปรามอาชญากรรมเทคโนโลยี"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["ผู้ให้บริการและแพลตฟอร์ม"]
+        ISP["ผู้ให้บริการอินเทอร์เน็ต/สื่อสาร (7-15 วัน)"]:::techSide
+        Host["ผู้ให้บริการเก็บข้อมูล (ไม่เกิน 7 วัน)"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["ประชาชนและผู้เสียหาย"]
+        Victim["ผู้เสียหาย / ผู้ตกอยู่ในอันตราย"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["หน่วยงานบังคับใช้กฎหมาย"]
+        Officer["พนักงานเจ้าหน้าที่ / กระทรวง ดศ."]:::regulatorSide
+    end
+
+    CenterLaw -->|1. อาศัยอำนาจออกประกาศตาม ม.18| CompLaw
+    CenterLaw -->|2. ส่งมอบข้อมูลภายใต้ฐานกฎหมาย| PDPA
+    CenterLaw -->|3. เร่งรัดคดีอาชญากรรมออนไลน์| CyberLaw
+    CenterLaw ==>|4. บังคับเวลาปกติ 7-15 วัน เร่งด่วน 72 ชม.| ISP
+    CenterLaw ==>|5. บังคับเวลาปกติ 7 วัน เร่งด่วนยิ่ง 8 ชม.| Host
+    Officer -->|6. ออกคำร้องพร้อมระบุเหตุเร่งด่วน| ISP
+    Officer -->|7. ออกคำร้องขอข้อมูลจราจร| Host
+    ISP -.->|8. ขอขยายเวลาล่วงหน้าอย่างน้อย 2 วัน| Officer
+    Host -.->|9. ส่งมอบข้อมูลตามกรอบเวลา| Officer
+    Officer -->|10. ใช้ข้อมูลสืบสวนและคุ้มครอง| Victim

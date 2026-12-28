@@ -1,0 +1,41 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["สรุปมาตรฐานไอทีฉบับใหม่"]
+        TitleNode["ขมธอ. 3-2569 เวอร์ชัน 2.1<br/>ข้อความอิเล็กทรอนิกส์สำหรับซื้อขายสินค้าและบริการ<br/>ประกาศและมีผล: 21 ธ.ค. 2569"]:::headerClass
+    end
+
+    subgraph CORE ["สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ETDA ปรับปรุง Message Package for Trade Services<br/>เพิ่มโครงสร้างข้อมูลกรณีเงินรับล่วงหน้าและอัปเดต Codelist"]:::essenceClass
+    end
+
+    subgraph COMPARISON ["เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["เดิม (ขมธอ. 3-2560 v2.0)<br/>• ยังไม่รองรับโครงสร้างเงินรับล่วงหน้า<br/>• ลิงก์ Codelist เก่าไม่เป็นปัจจุบัน"]:::oldLawClass
+        NewRule["ใหม่ (ขมธอ. 3-2569 v2.1)<br/>• รองรับเงินรับล่วงหน้าในใบรับ/ใบกำกับภาษี/ใบเพิ่มลดหนี้<br/>• อัปเดตลิงก์ Codelist และโครงสร้าง XML"]:::newLawClass
+    end
+
+    subgraph STAKEHOLDERS ["ผู้เกี่ยวข้องและหน้าที่การปรับระบบ"]
+        TechCompany["ผู้พัฒนา ERP / e-Tax Service Provider"]:::techSide
+        EndUser["ภาคธุรกิจและผู้ประกอบการออกใบกำกับภาษี"]:::userSide
+    end
+
+    subgraph FOOTER ["หมายเหตุการบังคับใช้"]
+        PenaltyNode["มาตรฐานเชิงข้อเสนอแนะ (ยกเลิก v2.0)<br/>อ้างอิง: สพธอ. (ETDA) 21 ธ.ค. 2569"]:::penaltyClass
+    end
+
+    TitleNode -->|ประกาศใช้โดย สพธอ.| CoreEssence
+    CoreEssence -->|ยกเลิกและทดแทนมาตรฐานเดิม| OldRule
+    CoreEssence -->|ยกระดับโครงสร้างข้อมูลใหม่| NewRule
+    NewRule -->|1. ปรับสคีมาและ Codelist ในระบบ| TechCompany
+    NewRule -->|2. รองรับธุรกรรมเงินมัดจำล่วงหน้า| EndUser
+    TechCompany -->|3. ส่งมอบระบบ e-Tax รุ่นปรับปรุง| EndUser
+    EndUser -->|4. ออกเอกสารอิเล็กทรอนิกส์ครบถ้วน| TechCompany
+    TechCompany -.->|ต้องเปลี่ยนผ่านจากเวอร์ชันเก่า| PenaltyNode
+    OldRule -.->|ถูกยกเลิกเมื่อ 21 ธ.ค. 2569| PenaltyNode

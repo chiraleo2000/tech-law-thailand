@@ -1,0 +1,35 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["ขมธอ. 3-2569 v2.1<br/>ข้อความอิเล็กทรอนิกส์ซื้อขายสินค้าและบริการ<br/>(มีผล 21 ธ.ค. 2569)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["มาตรฐานและกฎหมายที่เชื่อมโยง"]
+        ETLaw["พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์"]:::otherLaws
+        TaxLaw["มาตรการ e-Tax Invoice & e-Receipt<br/>(กรมสรรพากร)"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["ผู้พัฒนาระบบและแพลตฟอร์ม"]
+        ERP["ผู้พัฒนา ERP / บัญชี"]:::techSide
+        SP["ผู้ให้บริการ e-Tax Service Provider"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["ภาคธุรกิจและคู่ค้า"]
+        Biz["ผู้ประกอบการออกใบกำกับภาษี/ใบรับ"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["หน่วยงานกำกับและมาตรฐาน"]
+        ETDA["สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA)"]:::regulatorSide
+    end
+
+    CenterLaw -->|1. ออกภายใต้กรอบมาตรฐาน| ETLaw
+    CenterLaw -->|2. สนับสนุนโครงสร้างข้อมูลภาษี| TaxLaw
+    CenterLaw ==>|3. ปรับ Schema กรณีเงินรับล่วงหน้า| ERP
+    CenterLaw ==>|4. อัปเดต Codelist และ XML| SP
+    ERP -->|5. อัปเกรดซอฟต์แวร์ออกเอกสาร| Biz
+    SP -->|6. เชื่อมส่งข้อมูลอิเล็กทรอนิกส์| Biz
+    ETDA -.->|7. ยกเลิก ขมธอ. 3-2560 v2.0 และเผยแพร่ v2.1| CenterLaw

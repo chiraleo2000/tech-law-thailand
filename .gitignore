@@ -4,3 +4,9 @@ node_modules/
 .github-pat
 Logs/
 *.pyc
+
+# Local-only temporary / helper directories (never commit to public repo)
+_to_delete/
+180d
+mcp/
+ops/
