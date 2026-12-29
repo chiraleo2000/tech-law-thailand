@@ -1,0 +1,45 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 มสพร. 8-2569 v2.0<br/>หลักเกณฑ์การจัดระดับชั้นข้อมูลภาครัฐ<br/>(ประกาศ สพร. ม 6/2569 · 28 ธ.ค. 2569)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายและมาตรฐานที่บูรณาการร่วมกัน"]
+        DGLaw["พ.ร.บ.รัฐบาลดิจิทัล 2562 ม.7–8<br/>+ ประกาศธรรมาภิบาลข้อมูลภาครัฐ"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+        CyberLaw["พ.ร.บ.ไซเบอร์ฯ 2562 ม.54<br/>+ ประกาศ กมช. 2566 / สกมช. 2567"]:::otherLaws
+        OIA["พ.ร.บ.ข้อมูลข่าวสารราชการ 2540<br/>+ ระเบียบรักษาความลับฯ 2544"]:::otherLaws
+        Share["มสพร. 18-2569 แบ่งปันข้อมูล<br/>+ มสพร. 14-2567 ข้อมูลนิรนาม"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 หน่วยงานรัฐและผู้พัฒนาระบบ"]
+        Agency["หน่วยงานรัฐ: เจ้าของข้อมูล / บริกรข้อมูล / ฝ่ายไอที"]:::techSide
+        Vendor["ผู้รับจ้างพัฒนาระบบ / ผู้ให้บริการคลาวด์"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้ข้อมูล"]
+        Citizen["ประชาชน / เจ้าของข้อมูลส่วนบุคคล"]:::citizenSide
+        Requester["ผู้ขอใช้ข้อมูล / หน่วยงานคู่แบ่งปัน"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        DGA["สพร. (DGA) / คณะกรรมการธรรมาภิบาลข้อมูลของหน่วยงาน"]:::regulatorSide
+    end
+
+    CenterLaw -->|1. ทำตามหน้าที่ธรรมาภิบาลข้อมูลภาครัฐ| DGLaw
+    CenterLaw -->|2. คุ้มครองข้อมูลส่วนบุคคลและใช้ค่าปรับเป็นเกณฑ์ผลกระทบ| PDPA
+    CenterLaw -->|3. ประเมิน CIA ตามคุณลักษณะความมั่นคงไซเบอร์| CyberLaw
+    CenterLaw -->|4. โยงชั้นเปิดเผยกับ ม.7 ม.9 และชั้นลับที่สุดกับ ม.14 ม.15| OIA
+    CenterLaw -->|5. แยกเรื่องแบ่งปันและทำนิรนามไปมาตรฐานคู่กัน| Share
+    CenterLaw ==>|6. ทุกชุดข้อมูลต้องจัดหมวดหมู่และ 5 ระดับชั้น| Agency
+    CenterLaw ==>|7. ระบบต้องมี Metadata ระดับชั้น เข้ารหัส และ Log| Vendor
+    Agency -->|8. เปิดเผยข้อมูลสาธารณะเท่าที่ไม่จำเป็นต้องปกปิด| Citizen
+    Agency -->|9. อนุญาตเข้าถึงตามสิทธิและ NDA สำหรับชั้นลับขึ้นไป| Requester
+    Citizen -->|10. ขอเข้าถึงข้อมูลตนผ่านเจ้าของข้อมูลและผู้ควบคุมข้อมูล| Agency
+    Vendor -->|11. ส่งมอบระบบควบคุมสิทธิตามระดับชั้น| Agency
+    Agency -.->|12. เสนอผลจัดระดับชั้นเพื่ออนุมัติและทบทวนปีละครั้ง| DGA
+    DGA -.->|13. ยกเลิก มสพร. 8-2565 และออกเกณฑ์ใหม่เป็นข้อเสนอแนะ| CenterLaw

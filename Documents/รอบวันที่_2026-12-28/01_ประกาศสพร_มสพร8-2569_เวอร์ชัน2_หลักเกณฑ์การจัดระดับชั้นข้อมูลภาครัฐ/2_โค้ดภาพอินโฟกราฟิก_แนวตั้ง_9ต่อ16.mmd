@@ -1,0 +1,41 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปมาตรฐานข้อมูลภาครัฐฉบับใหม่"]
+        TitleNode["📜 มสพร. 8-2569 เวอร์ชัน 2.0<br/>หลักเกณฑ์การจัดระดับชั้นข้อมูลภาครัฐ (สพร./DGA)<br/>ประกาศ: 28 ธ.ค. 2569 · ใช้ได้ทันที"]:::headerClass
+    end
+
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ทุกชุดข้อมูลอิเล็กทรอนิกส์ของรัฐต้องจัด 5 ระดับชั้น<br/>เปิดเผย · ควบคุม · ลับ · ลับมาก · ลับที่สุด<br/>โดยประเมินความเสี่ยง = โอกาสเกิด × ผลกระทบ 5 ด้าน"]:::essenceClass
+    end
+
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม มสพร. 8-2565 v1.0<br/>• รวมการจัดระดับชั้นและการแบ่งปันข้อมูล<br/>• ชั้นที่ 2 ชื่อ เผยแพร่ภายในองค์กร<br/>• เกณฑ์การเงินสูงสุด 50–100 ล้านบาท"]:::oldLawClass
+        NewRule["🚀 ใหม่ มสพร. 8-2569 v2.0<br/>• เหลือเฉพาะการจัดระดับชั้น (แบ่งปันไป มสพร. 18)<br/>• ชั้นที่ 2 เป็น ชั้นควบคุม (Private)<br/>• การเงิน ≤5 / 5–100 / >100 ล้านบาท<br/>• ผูก CIA กับประกาศ สกมช. + Metadata/Log"]:::newLawClass
+    end
+
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 หน่วยงานรัฐ / ผู้พัฒนาระบบ / ผู้ให้บริการคลาวด์"]:::techSide
+        EndUser["👤 ประชาชน / เจ้าของข้อมูลส่วนบุคคล"]:::userSide
+    end
+
+    subgraph FOOTER ["⚠️ สภาพบังคับ"]
+        PenaltyNode["🚨 มาตรฐานเชิงข้อเสนอแนะ ไม่มีโทษในตัว<br/>แต่จัดชั้นผิดเสี่ยงผิด PDPA ปรับสูงสุด 5 ล้านบาท<br/>แหล่งอ้างอิง: standard.dga.or.th"]:::penaltyClass
+    end
+
+    TitleNode -->|สพร. ลงนามประกาศ ม 6/2569| CoreEssence
+    CoreEssence -->|ยกเลิกประกาศ ม 1/2565 ทั้งฉบับ| OldRule
+    CoreEssence -->|ใช้หลักเกณฑ์ใหม่แทน| NewRule
+    NewRule -->|1. ติดป้ายระดับชั้นใน Metadata และทบทวนปีละครั้ง| TechCompany
+    NewRule -->|2. คุ้มครองข้อมูลส่วนบุคคลและเปิดข้อมูลสาธารณะมากขึ้น| EndUser
+    TechCompany -->|3. ควบคุมสิทธิ เข้ารหัส และเก็บ Log คำขอข้อมูล| EndUser
+    EndUser -->|4. ยื่นคำขอเข้าถึงผ่านเจ้าของข้อมูลและผู้ควบคุมข้อมูล| TechCompany
+    TechCompany -.->|หากจัดชั้นต่ำเกินจนข้อมูลรั่ว| PenaltyNode
+    OldRule -.->|เกณฑ์เดิมไม่มีผลใช้อีกต่อไป| PenaltyNode
