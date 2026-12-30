@@ -1,0 +1,44 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+        CenterLaw["📜 มติ ครม. 29 ธ.ค. 2569<br/>นโยบาย Landing Rights<br/>ดาวเทียมต่างชาติให้บริการในไทย"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        SPACE["ระเบียบสำนักนายกฯ บริหารกิจการอวกาศ 2552<br/>+ (ร่าง) ประกาศ กนอช."]:::otherLaws
+        TEL["พ.ร.บ.ประกอบกิจการโทรคมนาคม 2544<br/>+ ประกาศ กสทช. 13 ก.พ. 2563"]:::otherLaws
+        CyberLaw["พ.ร.บ.ความมั่นคงไซเบอร์ฯ<br/>(พ.ศ. 2562)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(มาตรา 28–29, 37)"]:::otherLaws
+        CompLaw["พ.ร.บ.คอมพิวเตอร์ฯ มาตรา 26<br/>(เก็บข้อมูลจราจร)"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["ผู้ประกอบการดาวเทียมต่างชาติ"]:::techSide
+        TechInfra["ผู้ประกอบการไทย / ISP / โอเปอเรเตอร์"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        User["ผู้ใช้บริการสื่อสารผ่านดาวเทียม"]:::citizenSide
+        Victim["ผู้ได้รับผลกระทบจากสัญญาณรบกวน / ข้อมูลรั่ว"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["กสทช. / คณะกรรมการนโยบายอวกาศ<br/>สกมช. / สคส."]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. กนอช. ออกหลักเกณฑ์ระดับรัฐตามนโยบาย"| SPACE
+    CenterLaw -->|"2. ใบอนุญาตและเงื่อนไขหลังอนุญาตของ กสทช."| TEL
+    CenterLaw -->|"3. ข้อสังเกตเรื่องการคุมทราฟฟิก"| CyberLaw
+    CenterLaw -->|"4. โอนข้อมูลข้ามพรมแดนต้องผ่านเกณฑ์"| PDPA
+    CenterLaw -->|"5. ข้อมูลจราจรต้องเก็บตามกฎหมายไทย"| CompLaw
+    CenterLaw ==>|"6. เปิดช่องให้บริการในไทยโดยตรง"| TechDev
+    CenterLaw ==>|"7. ใช้ช่องสัญญาณดาวเทียมต่างชาติได้"| TechInfra
+    TechInfra -->|"8. ให้บริการและแจ้งนโยบายข้อมูลส่วนบุคคล"| User
+    TechDev -->|"9. ต้องป้องกันการรบกวนคลื่นระดับรุนแรง"| Victim
+    TechInfra -.->|"10. ยื่นคำขอและรายงานตามเงื่อนไข"| Regulator
+    Regulator -.->|"11. พิจารณาคุณสมบัติและกำกับหลังอนุญาต"| TechDev
+    Victim -.->|"12. ร้องเรียนสัญญาณรบกวนหรือข้อมูลรั่ว"| Regulator

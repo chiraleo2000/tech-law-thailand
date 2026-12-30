@@ -1,0 +1,44 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+        CenterLaw["📜 ประกาศอธิบดีกรมสรรพากร<br/>ส่งข้อมูลบัญชีการเงินอัตโนมัติ ฉบับที่ 2<br/>(Amended CRS มีผล 1 ม.ค. 2570)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        PRK["พ.ร.ก.แลกเปลี่ยนข้อมูลภาษีอากร 2566<br/>(มาตรา 15 และ 18)"]:::otherLaws
+        MCAA["Addendum to MCAA CRS<br/>(มติ ครม. 29 ธ.ค. 2569)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+        AML["พ.ร.บ.ป้องกันและปราบปรามการฟอกเงิน<br/>(รอบปรับปรุงข้อมูลลูกค้า)"]:::otherLaws
+        CARF["กรอบรายงานข้อมูลสินทรัพย์ดิจิทัล<br/>(CARF)"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        TechDev["สถาบันการเงิน / บลจ. / ประกันชีวิต<br/>ผู้ให้บริการเงินอิเล็กทรอนิกส์"]:::techSide
+        TechInfra["ผู้พัฒนาระบบ KYC / CRS Reporting<br/>(RegTech)"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        User["เจ้าของบัญชี / ผู้มีอำนาจควบคุมนิติบุคคล"]:::citizenSide
+        Victim["ผู้มีถิ่นที่อยู่ทางภาษีในประเทศคู่สัญญา"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["กรมสรรพากร (ผู้รับรายงาน)<br/>→ หน่วยงานภาษีประเทศคู่สัญญา"]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. ออกโดยอาศัยอำนาจมาตรา 18"| PRK
+    CenterLaw -->|"2. ทำให้ข้อมูลครบตามบทเพิ่มเติมความตกลง"| MCAA
+    CenterLaw -->|"3. ส่งข้อมูลส่วนบุคคลตามที่กฎหมายกำหนด"| PDPA
+    CenterLaw -->|"4. ผูกการหา TIN กับรอบทบทวน CDD"| AML
+    CenterLaw -->|"5. กันรายงานซ้ำรายได้จากการขาย"| CARF
+    CenterLaw ==>|"6. ต้องส่งฟิลด์ใหม่ตั้งแต่บัญชีปี 2570"| TechDev
+    CenterLaw ==>|"7. ต้องแก้ XML และกฎตรวจข้อมูล"| TechInfra
+    TechDev -->|"8. ขอเอกสารรับรองตนเองและแจ้งการส่งข้อมูล"| User
+    User -->|"9. ให้ข้อมูลถิ่นที่อยู่และบทบาทผู้ควบคุม"| TechDev
+    TechDev -.->|"10. ส่งรายงานภายใน 30 มิ.ย. ปีถัดไป"| Regulator
+    Regulator -.->|"11. แลกเปลี่ยนให้ประเทศคู่สัญญา ก.ย. 2571"| Victim
+    Regulator -.->|"12. ตรวจสอบความครบถ้วนของรายงาน"| TechDev

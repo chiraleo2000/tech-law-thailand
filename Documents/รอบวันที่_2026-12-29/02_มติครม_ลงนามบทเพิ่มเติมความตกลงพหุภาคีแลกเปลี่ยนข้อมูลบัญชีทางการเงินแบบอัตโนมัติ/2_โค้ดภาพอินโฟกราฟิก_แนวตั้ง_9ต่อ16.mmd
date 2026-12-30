@@ -1,0 +1,41 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 มติ ครม. 29 ธ.ค. 2569<br/>ลงนามบทเพิ่มเติมความตกลงแลกเปลี่ยนข้อมูลบัญชีการเงิน<br/>Addendum to MCAA CRS · แลกเปลี่ยนครั้งแรก: ก.ย. 2571"]:::headerClass
+    end
+
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ไทยตกลงใช้มาตรฐาน Amended CRS ของ OECD<br/>ขยายถึงเงินอิเล็กทรอนิกส์และข้อมูลลูกค้าละเอียดขึ้น<br/>รมว.คลังลงนามในฐานะ Competent Authority"]:::essenceClass
+    end
+
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม MCAA CRS (ครม. 18 พ.ค. 64)<br/>• มาตรฐาน CRS เดิม<br/>• บัญชีการเงินแบบดั้งเดิม<br/>• แลกเปลี่ยนทุกเดือน ก.ย."]:::oldLawClass
+        NewRule["🚀 ใหม่ Addendum (ครม. 29 ธ.ค. 69)<br/>• มาตรฐาน Amended CRS<br/>• รวมเงินอิเล็กทรอนิกส์ที่เข้าเกณฑ์<br/>• ข้อมูล CDD / ทรัสต์ / บัญชีร่วม<br/>• ปี 70 เปลี่ยนผ่าน · ปี 71 เริ่มจริง"]:::newLawClass
+    end
+
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 สถาบันการเงิน / ผู้ให้บริการเงินอิเล็กทรอนิกส์ / ฟินเทค"]:::techSide
+        EndUser["👤 ผู้ถือบัญชีที่มีถิ่นที่อยู่ทางภาษีต่างประเทศ"]:::userSide
+    end
+
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 มติ ครม. ไม่มีโทษในตัว บังคับผ่าน พ.ร.ก. 2566<br/>ถ้าไม่ลงนาม คู่ภาคีอาจระงับการแลกเปลี่ยนกับไทย<br/>แหล่งอ้างอิง: thaigov.go.th / rd.go.th"]:::penaltyClass
+    end
+
+    TitleNode -->|"ครม. เห็นชอบตามที่กระทรวงการคลังเสนอ"| CoreEssence
+    CoreEssence -->|"เพิ่มเติมจากความตกลงเดิมที่ยังใช้อยู่"| OldRule
+    CoreEssence -->|"ยกระดับเป็นมาตรฐานฉบับแก้ไข"| NewRule
+    NewRule -->|"1. ต้องเก็บและรายงานข้อมูลลูกค้าละเอียดขึ้น"| TechCompany
+    NewRule -->|"2. ข้อมูลบัญชีถูกส่งต่อคู่ภาคีมากขึ้น"| EndUser
+    TechCompany -->|"3. ขอเอกสารรับรองถิ่นที่อยู่ทางภาษี"| EndUser
+    EndUser -->|"4. ส่งเอกสารและใช้สิทธิตาม PDPA"| TechCompany
+    TechCompany -.->|"หากไม่รายงานตามกฎภายใน"| PenaltyNode
+    OldRule -.->|"ไม่ลงนามเสี่ยงถูกระงับความสัมพันธ์"| PenaltyNode
