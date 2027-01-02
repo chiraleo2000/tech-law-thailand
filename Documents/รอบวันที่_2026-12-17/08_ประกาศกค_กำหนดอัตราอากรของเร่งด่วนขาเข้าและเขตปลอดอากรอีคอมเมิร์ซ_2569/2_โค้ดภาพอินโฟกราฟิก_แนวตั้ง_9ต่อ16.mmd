@@ -1,0 +1,41 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 ประกาศกระทรวงการคลัง (มีผล 1 ม.ค. 2570)<br/>อัตราอากรสินค้านำเข้าอีคอมเมิร์ซ<br/>ราชกิจจาฯ: 17 ธ.ค. 69 (เล่ม 143 ตอนพิเศษ 296 ง)"]:::headerClass
+    end
+
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["อัปเกรดจากร่าง ครม. 10 พ.ย. 69 เป็นกฎหมายจริง!<br/>ตัดสิทธิลดอากรเดิม เก็บตามพิกัดศุลกากรจริง<br/>เพดานสูงสุดไม่เกิน 30% (+ VAT 7% ตามเดิม)"]:::essenceClass
+    end
+
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม ประกาศ กค. 28 ธ.ค. 2564<br/>• ได้รับอัตราลด/ยกเว้นตามบัญชีท้าย<br/>• สถานะก่อนหน้ายังเป็นเพียงฉบับร่าง<br/>  (มติ ครม. 10 พ.ย. พ.ศ. 2569)"]:::oldLawClass
+        NewRule["🚀 ใหม่ บังคับใช้จริง 1 ม.ค. 2570<br/>• ครอบคลุม Express / Free Zone / ไปรษณีย์<br/>• เก็บตามพิกัดจริง สูงสุดไม่เกิน 30%<br/>• ยกเว้นจดหมาย เอกสาร ของต้องห้าม/กำกัด"]:::newLawClass
+    end
+
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 แพลตฟอร์ม E-Commerce / Express / Free Zone"]:::techSide
+        EndUser["👤 ผู้ซื้อออนไลน์ / SMEs ในประเทศ"]:::userSide
+    end
+
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 ประกาศใช้บังคับ 1 ม.ค. พ.ศ. 2570<br/>ไม่เพิ่มโทษใหม่ ใช้โทษตาม พ.ร.บ.ศุลกากร 2560<br/>แหล่งอ้างอิง: ratchakitcha.soc.go.th (142422.pdf)"]:::penaltyClass
+    end
+
+    TitleNode -->|"ประกาศใช้อย่างเป็นทางการ"| CoreEssence
+    CoreEssence -->|"เปรียบเทียบ/ยกเลิกเกณฑ์เดิม"| OldRule
+    CoreEssence -->|"บังคับใช้มาตรฐานใหม่"| NewRule
+    NewRule -->|"1. ปรับระบบและขั้นตอนให้สอดคล้อง"| TechCompany
+    NewRule -->|"2. คุ้มครองสิทธิและความโปร่งใส"| EndUser
+    TechCompany -->|"3. ส่งมอบบริการและข้อมูลตามเกณฑ์"| EndUser
+    EndUser -->|"4. ใช้สิทธิและตรวจสอบข้อมูล"| TechCompany
+    TechCompany -.->|"หากละเลยไม่ปฏิบัติตามเกณฑ์"| PenaltyNode
+    OldRule -.->|"กรอบเดิมที่ถูกแก้ไข/แทนที่"| PenaltyNode

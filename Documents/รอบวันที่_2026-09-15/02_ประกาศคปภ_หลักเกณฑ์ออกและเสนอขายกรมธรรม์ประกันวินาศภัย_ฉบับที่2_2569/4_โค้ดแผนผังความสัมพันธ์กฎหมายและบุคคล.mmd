@@ -1,0 +1,42 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 ประกาศ คปภ. ประกันวินาศภัย<br/>(ฉบับที่ 2) พ.ศ. 2569<br/>(มีผล 1 ม.ค. 2570)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        OLD2563["ประกาศหลัก คปภ. พ.ศ. 2563<br/>(ฉบับที่ถูกแก้ไขเพิ่มเติม)"]:::otherLaws
+        OICDEL["ประกาศวิธีการส่งมอบกรมธรรม์ฯ<br/>(วินาศภัย 6 พ.ย. 2569)"]:::otherLaws
+        OICLIFE["ประกาศ คปภ. ประกันชีวิต<br/>(ฉบับที่ 2 พ.ศ. 2569)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        NLCo["บริษัทประกันวินาศภัย / InsurTech<br/>(ระบบ e-Policy & เก็บเบี้ย)"]:::techSide
+        Broker["โบรกเกอร์ออนไลน์ / ธนาคาร / ตัวแทน"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Driver["เจ้าของรถ / ผู้เอาประกันวินาศภัย"]:::citizenSide
+        Consumer["ผู้บริโภคเปรียบเทียบแผนประกัน"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["สำนักงาน คปภ. (กำกับดูแลและตรวจสอบ)"]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. แก้ไขเพิ่มเติมหลักเกณฑ์เดิม"| OLD2563
+    CenterLaw -->|"2. เชื่อมเกณฑ์ส่งมอบ e-Policy"| OICDEL
+    CenterLaw -->|"3. คู่ขนานฝั่งประกันชีวิต"| OICLIFE
+    CenterLaw -->|"4. คุ้มครองข้อมูลผู้เอาประกัน"| PDPA
+    CenterLaw ==>|"5. ปรับระบบ e-Policy & เก็บเบี้ย"| NLCo
+    CenterLaw ==>|"6. กันสวมสิทธิใบอนุญาต & คุมโฆษณา"| Broker
+    NLCo -->|"7. ออกกรมธรรม์ดิจิทัลรวดเร็ว"| Driver
+    Driver -->|"8. ชำระเบี้ยผ่าน e-Payment ปลอดภัย"| NLCo
+    Broker -->|"9. แสดงข้อมูลและโฆษณาถูกต้อง"| Consumer
+    NLCo -.->|"10. ส่งข้อมูลและพร้อมให้ตรวจสอบ"| Regulator
+    Regulator -.->|"11. ตรวจสิทธิ์ใบอนุญาตผู้เสนอขาย"| Broker

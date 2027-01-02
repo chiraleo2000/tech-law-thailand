@@ -1,0 +1,41 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 ประกาศอธิบดีกรมสรรพากร (VAT ฉบับที่ 258)<br/>POS ร้านค้าท่าอากาศยานนานาชาติ (VAT 0%)<br/>ประกาศและมีผล: 30 ธ.ค. พ.ศ. 2569"]:::headerClass
+    end
+
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["ยื่น ภ.พ.06 ออนไลน์ + เก็บ Journal ดิจิทัล 5 ปี<br/>บังคับออกรายงานภาษีขาย ม.87(1) อัตโนมัติทุกสิ้นวัน<br/>ด้วยซอฟต์แวร์มาตรฐานกรมสรรพากร"]:::essenceClass
+    end
+
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ เดิม ฉบับที่ 73 (2539) / 220 (2560)<br/>• ขั้นตอนยื่นคำขอ ภ.พ.06 รูปแบบเดิม<br/>• ยังไม่บังคับเก็บ Journal ดิจิทัล 5 ปี<br/>• มีข้อกำหนดเก่าข้อ 3(7) และ 3(10)"]:::oldLawClass
+        NewRule["🚀 ใหม่ ฉบับที่ 258 (พ.ศ. 2569)<br/>• ยื่น ภ.พ.06 ออนไลน์ + อัปโหลดสเปก/SN<br/>• Daily Journal อิเล็กทรอนิกส์ 5 ปี (ม.3 โสฬส)<br/>• ออกรายงานภาษีขาย ม.87(1) อัตโนมัติ<br/>• เชื่อมซอฟต์แวร์มาตรฐานกรมสรรพากร"]:::newLawClass
+    end
+
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 ร้านค้าย่อย / Duty Free ท่าอากาศยานนานาชาติ"]:::techSide
+        EndUser["👤 ผู้โดยสารขาออกระหว่างประเทศ"]:::userSide
+    end
+
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 เครื่องเดิมใช้ต่อได้ไม่เกิน 6 เดือน (สิ้น มิ.ย. 2570)<br/>ไม่เพิ่มโทษใหม่ แต่เสี่ยงกระทบสิทธิ VAT 0%<br/>แหล่งอ้างอิง: rd.go.th (dgvat258A.pdf)"]:::penaltyClass
+    end
+
+    TitleNode -->|"ประกาศใช้อย่างเป็นทางการ"| CoreEssence
+    CoreEssence -->|"เปรียบเทียบ/ยกเลิกเกณฑ์เดิม"| OldRule
+    CoreEssence -->|"บังคับใช้มาตรฐานใหม่"| NewRule
+    NewRule -->|"1. ปรับระบบและขั้นตอนให้สอดคล้อง"| TechCompany
+    NewRule -->|"2. คุ้มครองสิทธิและความโปร่งใส"| EndUser
+    TechCompany -->|"3. ส่งมอบบริการและข้อมูลตามเกณฑ์"| EndUser
+    EndUser -->|"4. ใช้สิทธิและตรวจสอบข้อมูล"| TechCompany
+    TechCompany -.->|"หากละเลยไม่ปฏิบัติตามเกณฑ์"| PenaltyNode
+    OldRule -.->|"กรอบเดิมที่ถูกแก้ไข/แทนที่"| PenaltyNode

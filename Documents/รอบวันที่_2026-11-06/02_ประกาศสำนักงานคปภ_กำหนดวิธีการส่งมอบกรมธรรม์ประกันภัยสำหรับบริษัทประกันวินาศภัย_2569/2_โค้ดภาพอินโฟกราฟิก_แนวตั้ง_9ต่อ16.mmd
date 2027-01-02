@@ -1,0 +1,41 @@
+%% โค้ดต้นฉบับ: 2_โค้ดภาพอินโฟกราฟิก_แนวตั้ง_9ต่อ16.mmd
+flowchart TD
+    classDef headerClass fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:15px,font-weight:bold;
+    classDef essenceClass fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:12px;
+    classDef oldLawClass fill:#F3F4F6,stroke:#9CA3AF,stroke-width:1px,color:#4B5563,font-size:11px;
+    classDef newLawClass fill:#EEF2F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#0B2545,stroke:#0B2545,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef userSide fill:#FF6600,stroke:#FF6600,stroke-width:2px,color:#FFFFFF,font-size:11px;
+    classDef penaltyClass fill:#FEF2F2,stroke:#EF4444,stroke-width:2px,color:#991B1B,font-size:11px,font-weight:bold;
+
+    subgraph HEADER ["📢 สรุปกฎหมายไอทีฉบับใหม่"]
+        TitleNode["📜 ประกาศสำนักงาน คปภ. (วินาศภัย) พ.ศ. 2569<br/>กติกาการส่งมอบกรมธรรม์ e-Policy vs กระดาษ<br/>ประกาศ: 6 พ.ย. 69 · มีผล: 1 ม.ค. 2570"]:::headerClass
+    end
+
+    subgraph CORE ["💡 สาระสำคัญที่ต้องรู้"]
+        CoreEssence["กำหนดวิธีการส่งมอบกรมธรรม์แยกตามประเภทผลิตภัณฑ์<br/>ผลักดัน e-Policy พร้อมระบุประเภทที่ส่งเป็นกระดาษได้<br/>(เช่น อัคคีภัย / ความเสี่ยงภัยทรัพย์สิน / ทางทะเลและขนส่ง)"]:::essenceClass
+    end
+
+    subgraph COMPARISON ["⚖️ เปรียบเทียบจุดเปลี่ยนสำคัญ (เดิม vs ใหม่)"]
+        OldRule["🏛️ แนวปฏิบัติเดิม<br/>• ไม่มีตารางแยกวิธีส่งมอบ e-Policy<br/>  vs กระดาษตามประเภทผลิตภัณฑ์ชัดเจน"]:::oldLawClass
+        NewRule["🚀 ประกาศใหม่ (มีผล 1 ม.ค. พ.ศ. 2570)<br/>• แยกช่องทางส่งมอบตามประเภทกรมธรรม์<br/>• หนุนส่งมอบทางดิจิทัล (e-Policy)<br/>• ข้อยกเว้นส่งกระดาษได้ในบางประเภท (ข้อ 3)<br/>• ส่งพร้อมสรุปความคุ้มครองและข้อยกเว้น"]:::newLawClass
+    end
+
+    subgraph STAKEHOLDERS ["👥 ผู้เกี่ยวข้องและหน้าที่"]
+        TechCompany["🏢 บริษัทประกันวินาศภัย / ทีม Core Insurance"]:::techSide
+        EndUser["👤 ผู้เอาประกันวินาศภัย"]:::userSide
+    end
+
+    subgraph FOOTER ["⚠️ บทกำหนดโทษและการบังคับใช้"]
+        PenaltyNode["🚨 มีผลบังคับใช้ 1 ม.ค. พ.ศ. 2570<br/>ไม่เพิ่มโทษใหม่ กำกับตาม พ.ร.บ.ประกันวินาศภัย<br/>แหล่งอ้างอิง: สำนักงาน คปภ. (oic.or.th)"]:::penaltyClass
+    end
+
+    TitleNode -->|"ประกาศใช้อย่างเป็นทางการ"| CoreEssence
+    CoreEssence -->|"เปรียบเทียบ/ยกเลิกเกณฑ์เดิม"| OldRule
+    CoreEssence -->|"บังคับใช้มาตรฐานใหม่"| NewRule
+    NewRule -->|"1. ปรับระบบและขั้นตอนให้สอดคล้อง"| TechCompany
+    NewRule -->|"2. คุ้มครองสิทธิและความโปร่งใส"| EndUser
+    TechCompany -->|"3. ส่งมอบบริการและข้อมูลตามเกณฑ์"| EndUser
+    EndUser -->|"4. ใช้สิทธิและตรวจสอบข้อมูล"| TechCompany
+    TechCompany -.->|"หากละเลยไม่ปฏิบัติตามเกณฑ์"| PenaltyNode
+    OldRule -.->|"กรอบเดิมที่ถูกแก้ไข/แทนที่"| PenaltyNode

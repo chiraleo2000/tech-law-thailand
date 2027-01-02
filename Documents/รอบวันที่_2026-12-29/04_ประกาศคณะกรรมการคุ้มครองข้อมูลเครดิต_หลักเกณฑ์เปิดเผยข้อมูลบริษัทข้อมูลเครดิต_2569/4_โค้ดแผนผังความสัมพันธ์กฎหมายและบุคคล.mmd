@@ -1,0 +1,42 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 ประกาศคุ้มครองข้อมูลเครดิต<br/>หลักเกณฑ์เปิดเผยข้อมูล (2569)<br/>(มีผล 1 ม.ค. 2570)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        CBACT["พ.ร.บ.ธุรกิจข้อมูลเครดิต 2545<br/>(มาตรา 20 วรรคสอง)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+        CBRPT["ประกาศการรายงานกิจการฯ<br/>(306 ง หน้า 71)"]:::otherLaws
+        CYBER["พ.ร.บ.ความมั่นคงปลอดภัยไซเบอร์<br/>(มาตรฐาน Log & ความปลอดภัย)"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        NCB["บริษัทข้อมูลเครดิต (เครดิตบูโร)<br/>(ระบบเปิดเผย & Audit Trail)"]:::techSide
+        Member["สมาชิกสถาบันการเงิน / Non-bank<br/>(ผู้ขอข้อมูลรายบุคคล/สถิติ)"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Subject["เจ้าของข้อมูลเครดิต<br/>(รับหนังสือแจ้งภายใน 30 วัน)"]:::citizenSide
+        Public["ผู้ใช้สินเชื่อในระบบดิจิทัล"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["คณะกรรมการคุ้มครองข้อมูลเครดิต & ธปท. (ผู้ตรวจสอบ)"]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. ออกตามอำนาจมาตรา 20 วรรคสอง"| CBACT
+    CenterLaw -->|"2. ยึดหลัก Minimization & Transparency"| PDPA
+    CenterLaw -->|"3. ชุดประกาศคู่ขนาน 306 ง"| CBRPT
+    CenterLaw -->|"4. มาตรฐานจัดเก็บหลักฐานอิเล็กทรอนิกส์"| CYBER
+    CenterLaw ==>|"5. บังคับระบุช่วงเวลา & เก็บ Audit Trail"| NCB
+    CenterLaw ==>|"6. ขอข้อมูลได้เท่าที่จำเป็นและระบุวันสิ้นสุด"| Member
+    NCB -->|"7. แจ้งเป็นหนังสือภายใน 30 วันเมื่อเปิดเผยรายบุคคล"| Subject
+    Subject -->|"8. ตรวจสอบว่าข้อมูลถูกส่งต่อไปหน่วยงานใด"| NCB
+    Member -->|"9. พิจารณาสินเชื่ออย่างโปร่งใส"| Public
+    NCB -.->|"10. พร้อมให้ตรวจหลักฐานอิเล็กทรอนิกส์"| Regulator
+    Regulator -.->|"11. กำกับดูแลและตรวจสอบการปฏิบัติตาม"| NCB

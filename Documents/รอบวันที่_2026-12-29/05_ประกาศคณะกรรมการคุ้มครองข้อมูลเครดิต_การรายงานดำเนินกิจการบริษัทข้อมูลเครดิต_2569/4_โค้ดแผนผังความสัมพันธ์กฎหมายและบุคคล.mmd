@@ -1,0 +1,42 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 ประกาศคุ้มครองข้อมูลเครดิต<br/>การรายงานดำเนินกิจการ (2569)<br/>(มีผล 1 ม.ค. 2570)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        CBACT["พ.ร.บ.ธุรกิจข้อมูลเครดิต 2545<br/>(มาตรา 30)"]:::otherLaws
+        CBDISC["ประกาศหลักเกณฑ์เปิดเผยข้อมูล<br/>(306 ง วันเดียวกัน)"]:::otherLaws
+        BOTIT["เกณฑ์ IT Risk ของ ธปท.<br/>(ความมั่นคงปลอดภัยสารสนเทศ)"]:::otherLaws
+        CYBER["พ.ร.บ.ความมั่นคงปลอดภัยไซเบอร์<br/>(พ.ศ. 2562)"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        NCB["บริษัทข้อมูลเครดิต<br/>(ฝ่ายไอที / บัญชี / เลขานุการบอร์ด)"]:::techSide
+        ITRisk["คณะกรรมการ/คณะทำงาน<br/>บริหารความเสี่ยงด้านไอที"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Borrower["ประชาชน / ผู้ขอสินเชื่อ"]:::citizenSide
+        Member["สถาบันการเงินสมาชิก"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["ธนาคารแห่งประเทศไทย (ธปท. — ผู้รับรายงาน) & คณะกรรมการคุ้มครองข้อมูลเครดิต"]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. ออกตามอำนาจมาตรา 30"| CBACT
+    CenterLaw -->|"2. ชุดประกาศคู่ขนาน 306 ง"| CBDISC
+    CenterLaw -->|"3. สอดคล้องเกณฑ์กำกับ IT Risk"| BOTIT
+    CenterLaw -->|"4. ยกระดับความมั่นคงปลอดภัยระบบ"| CYBER
+    CenterLaw ==>|"5. บังคับส่งรายงานการเงินและสถิติ 6 เดือน/รายปี"| NCB
+    CenterLaw ==>|"6. ส่งรายงานการประชุมภายใน 30 วัน"| ITRisk
+    NCB -->|"7. นับจำนวนสมาชิกและครั้งใช้งานรายเดือน"| Member
+    Member -->|"8. ให้บริการสินเชื่อบนระบบที่มั่นคง"| Borrower
+    ITRisk -.->|"9. นำส่งรายงานความเสี่ยงไอที"| Regulator
+    NCB -.->|"10. ส่งงบการเงิน/สถิติตามช่องทาง ธปท."| Regulator
+    Regulator -.->|"11. กำกับดูแลความเสี่ยงและการเข้าถึงสินเชื่อ"| NCB

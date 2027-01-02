@@ -1,0 +1,42 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 ประกาศอธิบดีกรมสรรพากร<br/>VAT ฉบับที่ 257 (พ.ศ. 2569)<br/>(POS & Daily Journal อิเล็กทรอนิกส์)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        REV["ประมวลรัษฎากร<br/>(ม.86/6, ม.86/4 และ ม.3 โสฬส)"]:::otherLaws
+        VAT258["ประกาศอธิบดีฯ VAT ฉบับที่ 258<br/>(ร้านค้าท่าอากาศยาน 30 ธ.ค. 69)"]:::otherLaws
+        ETAX["ระบบ e-Tax Invoice / พ.ร.บ.ธุรกรรมฯ<br/>(ความน่าเชื่อถือบันทึกเวลา)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(PDPA พ.ศ. 2562)"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        Retail["ผู้ประกอบการค้าปลีก / ร้านอาหาร<br/>ที่ใช้เครื่อง POS ออกใบกำกับย่อ"]:::techSide
+        POSDev["ผู้พัฒนาซอฟต์แวร์ POS / Vendor<br/>(จัดทำ Journal & Backup 5 ปี)"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Buyer["ผู้บริโภคที่รับใบกำกับอย่างย่อ<br/>หรือขอใบกำกับเต็มรูป ม.86/4"]:::citizenSide
+        Auditor["ผู้สอบบัญชี / ฝ่ายบัญชีองค์กร"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["กรมสรรพากร (อธิบดี / สรรพากรพื้นที่ / กองบริหารภาษีธุรกิจขนาดใหญ่)"]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. อาศัยอำนาจ ม.86/6 และอ้าง ม.3 โสฬส"| REV
+    CenterLaw -->|"2. ชุดประกาศคู่ขนานวันเดียวกัน"| VAT258
+    CenterLaw -->|"3. มาตรฐานเวลาและข้อมูลอิเล็กทรอนิกส์"| ETAX
+    CenterLaw -->|"4. คุ้มครองข้อมูลลูกค้าบนใบกำกับเต็มรูป"| PDPA
+    CenterLaw ==>|"5. บังคับยื่น ภ.พ.06 ออนไลน์และเก็บ 5 ปี"| Retail
+    CenterLaw ==>|"6. กำหนดสเปก Journal และล้างยอดสะสม"| POSDev
+    Retail -->|"7. ออกใบกำกับอย่างย่อกระดาษ + บันทึกดิจิทัล"| Buyer
+    Buyer -->|"8. ชำระเงินและอาจขอใบกำกับเต็มรูป"| Retail
+    POSDev -->|"9. ส่งออกไฟล์ Daily Transaction Journal ตรวจสอบได้"| Auditor
+    Retail -.->|"10. อัปโหลดเอกสารคำขอ ภ.พ.06 ออนไลน์"| Regulator
+    Regulator -.->|"11. อนุมัติเครื่องและเรียกตรวจข้อมูลย้อนหลัง 5 ปี"| Retail

@@ -1,0 +1,42 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 ประกาศสำนักงาน คปภ.<br/>วิธีการส่งมอบกรมธรรม์วินาศภัย<br/>(พ.ศ. 2569 · มีผล 1 ม.ค. 2570)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        OICNL2["ประกาศ คปภ. ประกันวินาศภัย<br/>(ฉบับที่ 2 พ.ศ. 2569)"]:::otherLaws
+        OICLDEL["ประกาศส่งมอบกรมธรรม์ชีวิต<br/>(6 พ.ย. 2569)"]:::otherLaws
+        ETAX["พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์<br/>(การส่งข้อความข้อมูล)"]:::otherLaws
+        PDPA["พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล<br/>(ความปลอดภัยส่งเอกสาร)"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        NLCo["บริษัทประกันวินาศภัย<br/>(Core Insurance / Delivery Engine)"]:::techSide
+        Portal["ระบบฐานข้อมูล คปภ. / Email / App"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Insured["ผู้เอาประกันวินาศภัย<br/>(รับ e-Policy หรือกระดาษตามประเภท)"]:::citizenSide
+        Corp["ลูกค้าองค์กร (อัคคีภัย / ขนส่งทางทะเล)"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["สำนักงาน คปภ. (กำกับดูแลมาตรฐานส่งมอบ)"]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. กติกาปฏิบัติรองรับฉบับที่ 2"| OICNL2
+    CenterLaw -->|"2. คู่ขนานฝั่งประกันชีวิต"| OICLDEL
+    CenterLaw -->|"3. รองรับการส่งมอบทางอิเล็กทรอนิกส์"| ETAX
+    CenterLaw -->|"4. คุ้มครองข้อมูลในไฟล์กรมธรรม์"| PDPA
+    CenterLaw ==>|"5. บังคับตั้ง Rule ส่งมอบตามประเภท"| NLCo
+    CenterLaw ==>|"6. ส่งมอบผ่านช่องทางดิจิทัลปลอดภัย"| Portal
+    NLCo -->|"7. ส่ง e-Policy + สรุปความคุ้มครอง"| Insured
+    NLCo -->|"8. ส่งสิ่งพิมพ์ออกได้ในกลุ่มข้อยกเว้น"| Corp
+    Insured -->|"9. เปิดดูและตรวจสอบกรมธรรม์"| Portal
+    NLCo -.->|"10. บันทึกหลักฐานการส่งมอบให้ตรวจ"| Regulator
+    Regulator -.->|"11. กำกับความโปร่งใสและความถูกต้อง"| NLCo

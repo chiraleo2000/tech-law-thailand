@@ -1,0 +1,42 @@
+%% โค้ดต้นฉบับ: 4_โค้ดแผนผังความสัมพันธ์กฎหมายและบุคคล.mmd
+flowchart LR
+    classDef centerLaw fill:#0B2545,stroke:#FF6600,stroke-width:3px,color:#FFFFFF,font-size:13px,font-weight:bold;
+    classDef otherLaws fill:#F3F4F6,stroke:#0B2545,stroke-width:2px,color:#0B2545,font-size:11px;
+    classDef techSide fill:#FFF5EB,stroke:#FF6600,stroke-width:2px,color:#111827,font-size:11px;
+    classDef citizenSide fill:#F0FDF4,stroke:#16A34A,stroke-width:2px,color:#166534,font-size:11px;
+    classDef regulatorSide fill:#FEF2F2,stroke:#DC2626,stroke-width:2px,color:#991B1B,font-size:11px;
+
+    CenterLaw["📜 ประกาศอธิบดีกรมสรรพากร<br/>VAT ฉบับที่ 258 (พ.ศ. 2569)<br/>(POS ร้านค้าท่าอากาศยาน VAT 0%)"]:::centerLaw
+
+    subgraph GROUP_LAWS ["📚 กฎหมายอื่นที่บูรณาการร่วมกัน"]
+        REV["ประมวลรัษฎากร<br/>(ม.86/6, ม.87(1), ม.3 โสฬส)"]:::otherLaws
+        VAT257["ประกาศอธิบดีฯ VAT ฉบับที่ 257<br/>(เกณฑ์ POS ทั่วไป 30 ธ.ค. 69)"]:::otherLaws
+        SWSTD["มาตรฐานซอฟต์แวร์<br/>ของกรมสรรพากร"]:::otherLaws
+        CUSTOMS["เกณฑ์สิทธิ VAT 0%<br/>ท่าอากาศยานนานาชาติ"]:::otherLaws
+    end
+
+    subgraph GROUP_TECH ["🏢 ภาคธุรกิจและผู้พัฒนาระบบไอที"]
+        AirportShop["ร้านค้าย่อย / Duty Free<br/>ห้องผู้โดยสารขาออก"]:::techSide
+        POSVendor["ผู้พัฒนาซอฟต์แวร์ POS<br/>(เชื่อมต่อระบบรายงานภาษีขาย)"]:::techSide
+    end
+
+    subgraph GROUP_CITIZEN ["👤 ประชาชนและผู้ใช้งานทั่วไป"]
+        Traveler["ผู้โดยสารขาออก<br/>ที่ซื้อสินค้า VAT 0%"]:::citizenSide
+        TaxTeam["ฝ่ายบัญชี / ตรวจสอบภาษี"]:::citizenSide
+    end
+
+    subgraph GROUP_REGULATOR ["🏛️ หน่วยงานกำกับดูแล"]
+        Regulator["กรมสรรพากร (อธิบดี / กองบริหารภาษีธุรกิจขนาดใหญ่ / สรรพากรพื้นที่)"]:::regulatorSide
+    end
+
+    CenterLaw -->|"1. อาศัยอำนาจ ม.86/6 และบังคับ ม.87(1)"| REV
+    CenterLaw -->|"2. คู่ขนานเกณฑ์ POS ฉบับทั่วไป"| VAT257
+    CenterLaw -->|"3. บังคับใช้ซอฟต์แวร์ตามมาตรฐาน"| SWSTD
+    CenterLaw -->|"4. กำกับร้านค้าที่ได้สิทธิ VAT 0%"| CUSTOMS
+    CenterLaw ==>|"5. ยื่น ภ.พ.06 ออนไลน์และเก็บ Journal 5 ปี"| AirportShop
+    CenterLaw ==>|"6. ออกรายงานภาษีขายอัตโนมัติทุกสิ้นวัน"| POSVendor
+    AirportShop -->|"7. ขายสินค้า VAT 0% พร้อมใบกำกับอย่างย่อ"| Traveler
+    Traveler -->|"8. ชำระค่าสินค้าก่อนเดินทางออกนอกประเทศ"| AirportShop
+    POSVendor -->|"9. ส่งต่อไฟล์ Journal และรายงานภาษีขาย"| TaxTeam
+    AirportShop -.->|"10. ยื่นคำขอ ภ.พ.06 ออนไลน์และส่งมอบเมื่อตรวจ"| Regulator
+    Regulator -.->|"11. อนุมัติเครื่องและกำกับสิทธิ VAT 0%"| AirportShop
